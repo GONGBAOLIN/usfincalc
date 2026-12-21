@@ -10,10 +10,14 @@
 
 ## Before enabling ads
 
-- [Google's inventory policy](https://support.google.com/publisherpolicies/answer/11112688?hl=en) excludes error and navigation-only screens. The disabled loader is included on 404.html. Exclude this route from ad delivery and check Auto Ads exclusions. No active violation was observed in local code.
-- The dormant loader checks for any saved choice, including rejection. Test network behavior on refusal, acceptance and withdrawal before activation. The custom consent banner alone does not establish certification. For personalized ads in the EEA, UK or Switzerland, confirm a [Google-certified CMP integrated with IAB TCF](https://support.google.com/adsense/answer/13554116?hl=en).
+- [Google's inventory policy](https://support.google.com/publisherpolicies/answer/11112688?hl=en) excludes error and navigation-only screens. The original disabled loader appeared on 404.html. Keep this route excluded from ad delivery and check Auto Ads exclusions. No active violation was observed in local code.
+- The original dormant loader accepted any saved choice. The revised loader requires an explicit grant. Test network behavior on refusal, acceptance and withdrawal before activation. The custom consent banner alone does not establish certification. For personalized ads in the EEA, UK or Switzerland, confirm a [Google-certified CMP integrated with IAB TCF](https://support.google.com/adsense/answer/13554116?hl=en).
 - After a separately authorized release, verify public page rendering, crawl access, canonical destinations and live policies. This review did not test production, network traffic or the AdSense dashboard.
 
 ## Integrated decision
 
 Hold review. The credential and self-review cleanup, mobile checks and calculator startup repair passed locally. The three unused controls now say reference only. The privacy statement about AdSense is conditional and the 404 loader was removed. Confirm production behavior and consent before activation. Google Help pages could not be retrieved in this environment. Treat the links as review references pending live verification, not a current policy certification.
+
+## Consent follow-up
+
+The ad loader remains disabled. It requires a saved grant and listens for changes across tabs. Cookie settings immediately restores denied signals and reopens the banner. If the ad script had loaded, withdrawal would reload the page to stop third-party execution. The banner and privacy page now describe refusal consistently. Three offline tests passed with node --test tests/consent.test.js, including a simulated loader in a fake DOM. No external script was fetched. Verify cross-tab behavior, storage restrictions, third-party cookies and actual network requests separately before activation.

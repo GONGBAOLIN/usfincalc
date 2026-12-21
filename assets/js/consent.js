@@ -63,8 +63,8 @@
 
     var text = document.createElement('p');
     text.className = 'consent__text';
-    text.innerHTML = 'We use cookies to support advertising that keeps USFinCalc free. ' +
-      'You can accept personalized ads or continue with non-personalized ads only. ' +
+    text.innerHTML = 'Allow optional cookies for analytics and personalized advertising if enabled? ' +
+      'Rejecting keeps both off. We save your choice in this browser. ' +
       'See our <a href="/privacy-policy">Privacy Policy</a>.';
 
     var actions = document.createElement('div');
@@ -107,7 +107,9 @@
   // Expose a way to re-open the banner (e.g. a "Cookie settings" footer link).
   window.USFC_consent = {
     reset: function () {
-      try { window.localStorage.removeItem(KEY); } catch (e) {}
+      applyConsent('denied');
+      try { window.localStorage.removeItem(KEY); } catch (e) { saveChoice('denied'); }
+      window.dispatchEvent(new CustomEvent('usfc:consent', { detail: { choice: 'denied' } }));
       if (!document.querySelector('.consent')) document.body.appendChild(buildBanner());
     }
   };

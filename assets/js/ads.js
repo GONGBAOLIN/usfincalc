@@ -8,14 +8,7 @@
      4. Replace each ad-slot's data-ad-slot="0000000000" with the real slot ID
         from your AdSense dashboard (one per ad unit), or use Auto Ads.
 
-   This loader is CONSENT-GATED: the AdSense script is only injected after the
-   user has interacted with the consent banner. Until then nothing loads, which
-   keeps us compliant with Consent Mode v2 defaults (denied). Personalized vs.
-   non-personalized is then handled by Google based on the consent signals that
-   consent.js sets.
-
-   Depends on consent.js (for the stored choice) and core.js. No effect while
-   ENABLED is false.
+   Requires an explicit saved grant. Keep disabled pending publisher and CMP review.
    ========================================================================== */
 (function () {
   'use strict';
@@ -26,8 +19,8 @@
 
   if (!ENABLED) return;
 
-  function hasChoice() {
-    try { return window.localStorage.getItem(KEY) != null; } catch (e) { return false; }
+  function hasGrant() {
+    try { return window.localStorage.getItem(KEY) === 'granted'; } catch (e) { return false; }
   }
 
   function loadAdSense() {
@@ -57,15 +50,21 @@
     });
   }
 
-  function maybeLoad() {
-    if (hasChoice()) { loadAdSense(); return true; }
-    return false;
+  function syncAds(event) {
+    var allowed = !event || event.detail.choice === 'granted';
+    if (allowed && hasGrant()) loadAdSense();
+    else if (document.getElementById('usfc-adsense')) {
+      // Removing a script element cannot stop code that has already executed.
+      window.location.reload();
+    }
   }
 
   function init() {
-    if (maybeLoad()) return;
-    // Wait for the consent banner decision (dispatched by consent.js).
-    window.addEventListener('usfc:consent', function () { maybeLoad(); }, { once: true });
+    window.addEventListener('usfc:consent', syncAds);
+    window.addEventListener('storage', function (event) {
+      if (event.key === KEY || event.key === null) syncAds();
+    });
+    syncAds();
   }
 
   if (document.readyState === 'loading') {
