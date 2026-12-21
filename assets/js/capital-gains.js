@@ -76,6 +76,8 @@
     var stdDed = FED.standardDeduction[status] || FED.standardDeduction.single;
     var otherTaxable = Math.max(0, other - stdDed);
 
+    // Apply any unused standard deduction before stacking the gain.
+    var taxableGain = Math.max(0, gain - Math.max(0, stdDed - other));
     var brackets = FED.brackets[status] || FED.brackets.single;
     var bp = FED.longTermCapitalGains[status] || FED.longTermCapitalGains.single;
 
@@ -83,13 +85,15 @@
     if (gain === 0) {
       federal = 0; rateLabel = '—';
     } else if (isLong) {
-      federal = longTermTax(otherTaxable, gain, bp);
-      // Effective LT rate on the gain, for display.
-      var r = federal / gain;
-      rateLabel = r < 0.0005 ? '0%' : (r <= 0.155 ? '15%' : (r >= 0.199 ? '20%' : 'blended'));
+      federal = longTermTax(otherTaxable, taxableGain, bp);
+      var top = otherTaxable + taxableGain;
+      if (top <= bp.ltcg0Max) rateLabel = '0%';
+      else if (otherTaxable >= bp.ltcg15Max) rateLabel = '20%';
+      else if (otherTaxable >= bp.ltcg0Max && top <= bp.ltcg15Max) rateLabel = '15%';
+      else rateLabel = 'blended';
     } else {
       // Short-term: marginal ordinary tax on the stacked gain.
-      federal = taxFromBrackets(otherTaxable + gain, brackets) -
+      federal = taxFromBrackets(otherTaxable + taxableGain, brackets) -
                 taxFromBrackets(otherTaxable, brackets);
       rateLabel = 'ordinary';
     }
