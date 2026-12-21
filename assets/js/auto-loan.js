@@ -30,9 +30,10 @@
     var taxableBase = Math.max(0, price - trade);
     var salesTax = taxableBase * (i.salesTaxPct || 0) / 100;
 
-    // Amount financed = price + tax - down - trade-in
-    var financed = price + salesTax - down - trade;
-    if (financed < 0) financed = 0;
+    // Only cash actually applied to the purchase counts toward upfront cost.
+    var due = taxableBase + salesTax;
+    down = Math.min(down, due);
+    var financed = due - down;
 
     var months = Math.max(0, i.termMonths || 0);
     var monthly = U.monthlyPayment(financed, i.apr || 0, months);
