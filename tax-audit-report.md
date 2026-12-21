@@ -15,3 +15,9 @@ Scope covers the 2026 federal model shared by paycheck, capital gains, HSA and R
 - Paycheck estimates annual liability allocated across pay periods. It does not model Form W-4 withholding. State tables and indirect tax assumptions in other planning tools have not been certified. No personalized filing advice or professional sign-off.
 
 Run `node --test tests/federal.test.js`. Six tests passed in the isolated tax worktree.
+
+## Residential energy and new EV purchases
+
+Checked IRS guidance for [25D](https://www.irs.gov/credits-deductions/residential-clean-energy-credit), [25C](https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit) and [30D](https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after). New residential solar and storage installations completed after December 31, 2025 and heat pumps placed in service after that date receive zero in these scenarios. For EVs the acquisition cutoff was September 30, 2025. A qualifying earlier acquisition can have later delivery.
+
+Removed automatic 30%, $2,000 and $7,500 assumptions from forms and blank-input fallbacks. Historical inputs are user estimates, without eligibility, tax liability or carryforward calculations. Solar pairing alone no longer switches off an entered historical battery credit. Replaced credit-dependent tables with worked examples and updated metadata, FAQs and instructions.

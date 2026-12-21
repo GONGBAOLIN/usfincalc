@@ -177,6 +177,23 @@
   }
 
   /* ---- Highlight the current page's nav link by pathname ---- */
+  function initActiveLink() {
+    const path = window.location.pathname.replace(/\/$/, '') || '/';
+    const anchors = document.querySelectorAll('.site-nav__links a[href]');
+    anchors.forEach(function (a) {
+      const href = a.getAttribute('href').replace(/\/$/, '') || '/';
+      if (href === path) {
+        a.setAttribute('aria-current', 'page');
+        // Mark the parent dropdown toggle as active too.
+        const dd = a.closest('.nav-dropdown');
+        if (dd) {
+          const t = dd.querySelector('.nav-dropdown__toggle');
+          if (t) t.setAttribute('data-active', 'true');
+        }
+      }
+    });
+  }
+
   function initClusterLink() {
     const links = document.getElementById('nav-links');
     if (!links || links.querySelector('a[href="/clusters"]')) return;

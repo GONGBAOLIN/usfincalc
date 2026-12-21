@@ -15,3 +15,7 @@ All four tests passed after correction, including the case above.
 - A $12,000 student loan at 6% with $12,000 extra paid at the first installment incurs $60 interest and saves 119 months against a ten-year term.
 
 This pass covers exported calculations, not rendered charts, lender rounding, daily interest, state trade-in eligibility or other calculators. Prioritize retirement cash flows and affordability limits in further testing.
+
+## Integration checks
+
+Four energy tests cover absent, zero and historical credits, standalone storage, first-year savings and EV crossover. Chrome showed solar net cost $25,000, battery $13,500, heat pump $12,000 and EV premium $3,000 at defaults. Solar monthly bill, battery pairing and heat pump fuel price are labeled reference only. Heat pump savings compare efficiencies without converting fuel costs, and the emissions proxy uses dollars rather than measured consumption. Neither is a validated engineering projection. See tax-audit-report.md for six additional federal cases.
