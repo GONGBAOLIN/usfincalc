@@ -54,7 +54,7 @@
     var status = i.filingStatus || 'single';
     var k401Pct = U.clamp(i.k401 || 0, 0, 90) / 100;
 
-    var pretax401k = gross * k401Pct;
+    var pretax401k = Math.min(gross * k401Pct, FED.basic401kLimit);
 
     // ---- FICA: computed on gross wages (401k is NOT exempt from FICA) ----
     var ssWages = Math.min(gross, FED.fica.socialSecurityWageBase);

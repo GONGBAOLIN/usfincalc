@@ -108,7 +108,7 @@
           "name": "How are 2026 long-term capital gains rates determined?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The rate depends on your total taxable income. For 2026 a single filer pays 0% on long-term gains while taxable income stays under $49,450, 15% up to $545,500, and 20% above that. The gain stacks on top of your other taxable income, so part of it can fall in more than one band."
+            "text": "The rate depends on your total taxable income. For 2026 a single filer pays 0% on long-term gains while taxable income does not exceed $49,450, 15% up to $545,500, and 20% above that. The gain stacks on top of your other taxable income, so part of it can fall in more than one band."
           }
         },
         {
@@ -149,7 +149,7 @@
         {
           "@type": "HowToStep",
           "name": "Enter your income and filing status",
-          "text": "Enter your other taxable income and filing status, which set your rate bracket."
+          "text": "Enter your ordinary income before the standard deduction and your filing status, which set your rate bracket."
         },
         {
           "@type": "HowToStep",
@@ -298,12 +298,12 @@
             </div>
 
             <div class="field">
-              <label for="otherIncome">Other taxable income</label>
+              <label for="otherIncome">Other income before deductions</label>
               <div class="input-wrap input-wrap--prefix">
                 <span class="input-wrap__affix input-wrap__affix--prefix">$</span>
                 <input class="input" id="otherIncome" type="text" inputmode="numeric" value="80000">
               </div>
-              <span class="field__hint">Your wages and other income, before this sale. Sets which rate band the gain falls into.</span>
+              <span class="field__hint">Enter ordinary income before this sale and before the standard deduction. The calculator applies that deduction once.</span>
             </div>
 
             <div class="field">
@@ -365,14 +365,16 @@
       <h2>2026 long-term capital gains rates</h2>
       <p>Long-term rates are not flat — the rate you pay depends on your total taxable income, and the gain stacks on top of your other income. For the 2026 tax year, a single filer pays:</p>
       <ul>
-        <li><strong>0%</strong> on long-term gains while total taxable income stays under <strong>$49,450</strong>;</li>
+        <li><strong>0%</strong> on long-term gains while total taxable income does not exceed <strong>$49,450</strong>;</li>
         <li><strong>15%</strong> on income from there up to <strong>$545,500</strong>;</li>
         <li><strong>20%</strong> on anything above that.</li>
       </ul>
       <p>Married-filing-jointly thresholds are higher ($98,900 and $613,700). Because the gain fills these bands on top of your other taxable income, a single sale can be partly taxed at 0% and partly at 15% — this calculator handles that band-by-band split for you.</p>
 
+      <p>For example, a single filer with no other income and a $70,000 long-term gain has $53,900 of taxable income after the $16,100 standard deduction. Only $4,450 falls in the 15% band, for $667.50 in federal tax before rounding. See <a href="https://www.irs.gov/irb/2025-45_IRB">IRS Revenue Procedure 2025-32</a> for the 2026 thresholds.</p>
+
       <h2>The 3.8% Net Investment Income Tax (NIIT)</h2>
-      <p>Higher earners owe an extra <strong>3.8% NIIT</strong> on investment income, including capital gains. It kicks in when modified adjusted gross income exceeds <strong>$200,000</strong> (single) or <strong>$250,000</strong> (married filing jointly), and applies to the lesser of your net investment income or the amount over that threshold. The result is that some investors face an effective long-term rate of 18.8% or 23.8% rather than 15% or 20%. The calculator adds this automatically when your income crosses the line.</p>
+      <p>Higher earners owe an extra <strong>3.8% NIIT</strong> on investment income, including capital gains. It kicks in when modified adjusted gross income exceeds <strong>$200,000</strong> (single) or <strong>$250,000</strong> (married filing jointly), and applies to the lesser of your net investment income or the amount over that threshold. The result is that some investors face an effective long-term rate of 18.8% or 23.8% rather than 15% or 20%. We approximate modified adjusted gross income with your other income plus the full gain and assume this gain is your only net investment income.</p>
 
       <h2>What this calculator does not include</h2>
       <p>To stay clear and broadly accurate, this tool estimates <strong>federal</strong> capital gains tax on a single sale. It does <em>not</em> model state capital gains tax (most states tax gains as ordinary income), the special 28% rate on collectibles, Section 1250 depreciation recapture on real estate, the home-sale exclusion, wash-sale rules, or the offsetting of gains with capital losses. For a sale with any of these features, or before making a decision, consult a tax professional and verify current rules at <a href="https://www.irs.gov/taxtopics/tc409" rel="nofollow noopener" target="_blank">IRS Topic No. 409</a>.</p>
@@ -383,7 +385,7 @@
       <h2>Frequently asked questions</h2>
       <div class="faq">
         <details class="faq__item"><summary>What is the difference between long-term and short-term capital gains?</summary><div>It is about how long you held the asset. Hold it more than one year and the profit is a long-term gain, taxed at the preferential 0%, 15%, or 20% rate. Hold it one year or less and it is a short-term gain, taxed as ordinary income at your regular marginal rate, which is usually higher.</div></details>
-        <details class="faq__item"><summary>How are 2026 long-term capital gains rates determined?</summary><div>The rate depends on your total taxable income. For 2026 a single filer pays 0% on long-term gains while taxable income stays under $49,450, 15% up to $545,500, and 20% above that. The gain stacks on top of your other taxable income, so part of it can fall in more than one band.</div></details>
+        <details class="faq__item"><summary>How are 2026 long-term capital gains rates determined?</summary><div>The rate depends on your total taxable income. For 2026 a single filer pays 0% on long-term gains while taxable income does not exceed $49,450, 15% up to $545,500, and 20% above that. The gain stacks on top of your other taxable income, so part of it can fall in more than one band.</div></details>
         <details class="faq__item"><summary>What is the 3.8% Net Investment Income Tax (NIIT)?</summary><div>The NIIT is an extra 3.8% tax on investment income, including capital gains, for higher earners. It applies to the lesser of your net investment income or the amount your modified adjusted gross income exceeds $200,000 (single) or $250,000 (married filing jointly). It is on top of the regular capital gains tax.</div></details>
         <details class="faq__item"><summary>Does this calculator include state capital gains tax?</summary><div>No. This tool estimates federal capital gains tax only. Most states also tax capital gains, usually as ordinary income at the state rate, and a few have no income tax at all. Check your state's rules for the full picture.</div></details>
         <details class="faq__item"><summary>How can I reduce capital gains tax?</summary><div>Common strategies include holding assets longer than a year to get long-term rates, harvesting losses to offset gains, using tax-advantaged accounts like IRAs and 401(k)s, and timing sales for a year when your income is lower. This tool is informational; consult a tax professional for your situation.</div></details>

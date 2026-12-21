@@ -10,6 +10,8 @@
 window.USFC_FEDERAL_2026 = {
   year: 2026,
 
+  basic401kLimit: 24500, // IRS 2026 elective deferral limit, excluding catch-up contributions
+
   standardDeduction: {
     single: 16100,
     married: 32200,
@@ -39,7 +41,7 @@ window.USFC_FEDERAL_2026 = {
       { upTo: 17700,  rate: 0.10 },
       { upTo: 67450,  rate: 0.12 },
       { upTo: 105700, rate: 0.22 },
-      { upTo: 201775, rate: 0.24 },
+      { upTo: 201750, rate: 0.24 },
       { upTo: 256200, rate: 0.32 },
       { upTo: 640600, rate: 0.35 },
       { upTo: Infinity, rate: 0.37 }
