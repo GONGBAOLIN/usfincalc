@@ -10,7 +10,7 @@
 
   function compute(i) {
     var totalHardware = i.batteryCost + i.installCost;
-    var itcCredit = i.solarPaired === 'yes' ? totalHardware * (i.federalITC / 100) : 0;
+    var itcCredit = totalHardware * ((i.federalITC || 0) / 100);
     var netCost = Math.max(0, totalHardware - itcCredit);
 
     var rateDiff = Math.max(0, i.peakRate - i.offPeakRate);
@@ -73,7 +73,7 @@
       solarPaired: el.solarPaired.value,
       backupValue: U.readField(el.backupValue, { min: 0, fallback: 200 }).value,
       degradation: U.readField(el.degradation, { min: 0, max: 10, fallback: 2 }).value,
-      federalITC: U.readField(el.federalITC, { min: 0, max: 100, fallback: 30 }).value,
+      federalITC: U.readField(el.federalITC, { min: 0, max: 100, fallback: 0 }).value,
       demandSavings: U.readField(el.demandSavings, { min: 0, fallback: 0 }).value
     };
   }

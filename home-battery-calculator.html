@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home Battery ROI Calculator — Payback & Savings | USFinCalc</title>
-  <meta name="description" content="Calculate home battery storage ROI. See payback period, annual savings from peak/off-peak arbitrage, and lifetime value with the 30% federal ITC when paired with solar.">
+  <meta name="description" content="Compare home battery costs with annual bill savings and the value you assign to backup power.">
   <link rel="canonical" href="https://usfincalc.com/home-battery-calculator">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="USFinCalc">
   <meta property="og:title" content="Home Battery ROI Calculator — Payback & Lifetime Savings">
-  <meta property="og:description" content="Peak/off-peak arbitrage savings, payback period, and 30% ITC when paired with solar.">
+  <meta property="og:description" content="Compare home battery costs with annual bill savings and the value you assign to backup power.">
   <meta property="og:url" content="https://usfincalc.com/home-battery-calculator">
   <meta property="og:image" content="https://usfincalc.com/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Home Battery ROI Calculator — Payback & Lifetime Savings">
-  <meta name="twitter:description" content="Peak/off-peak arbitrage savings, payback period, and 30% ITC when paired with solar.">
+  <meta name="twitter:description" content="Compare home battery costs with annual bill savings and the value you assign to backup power.">
   <meta name="twitter:image" content="https://usfincalc.com/assets/img/og-default.png">
 
   <link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,7 +99,7 @@
           "name": "Is a home battery worth the investment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on your utility rate structure. Homes with large peak/off-peak rate differences ($0.20+/kWh spread) and time-of-use plans can see payback in 5 to 10 years. The 30% federal ITC (when paired with solar) significantly improves ROI."
+            "text": "Shifting 10 kWh daily from a $0.15 rate to avoid a $0.35 rate saves $730 in the first year before losses. Adding $200 of backup value raises modeled benefits to $930, but only $730 reduces the bill."
           }
         },
         {
@@ -107,7 +107,7 @@
           "name": "How much does a Tesla Powerwall 3 cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Tesla Powerwall 3 has a 13.5 kWh capacity and typically costs $9,500–$12,000 for the unit plus $2,500–$4,500 for installation. When paired with solar, the 30% federal ITC applies to the full installed cost."
+            "text": "Request an itemized installed quote including gateway hardware, permits and labor. Enter the battery price and installation separately to avoid counting labor twice."
           }
         },
         {
@@ -115,7 +115,7 @@
           "name": "Does the federal tax credit apply to batteries?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, when paired with solar. Under the Inflation Reduction Act, standalone batteries of 3 kWh or larger also qualify for the 30% ITC starting in 2023, even without solar."
+            "text": "Section 25D does not cover battery installations completed after December 31, 2025, with or without solar."
           }
         },
         {
@@ -153,7 +153,7 @@
         {
           "@type": "HowToStep",
           "name": "Add incentives",
-          "text": "Select whether paired with solar and enter the ITC percentage."
+          "text": "Use zero federal credit for current purchases and check any local incentives separately."
         },
         {
           "@type": "HowToStep",
@@ -244,7 +244,7 @@
       <h1>Home Battery ROI Calculator</h1>
       <p class="muted prose" style="font-size:var(--font-size-sm);margin-top:var(--space-2)">By <a href="/about" rel="author">Baolin Gong, AFP</a> · Founder, USFinCalc · Reviewed against primary sources (IRS, SSA, state revenue authorities).</p>
       <p id="tldr" class="prose" style="margin-top:var(--space-2)">
-        Calculate the return on investment for a home battery system like the <strong>Tesla Powerwall 3</strong>, <strong>Enphase IQ Battery 5P</strong>, or <strong>LG RESU Prime</strong>. This tool estimates annual savings from peak/off-peak arbitrage, demand charge reduction, and backup value — plus the <strong>30% federal ITC</strong> when paired with solar.
+        Compare home battery costs with annual bill savings and the value you assign to backup power. Section 25D does not cover battery installations completed after December 31, 2025, with or without solar. <a href="https://www.irs.gov/credits-deductions/residential-clean-energy-credit">IRS eligibility guidance</a>.
       </p>
     </div>
 
@@ -321,7 +321,7 @@
           <div class="field">
             <label for="solarPaired">Paired with solar?</label>
             <select class="input" id="solarPaired">
-              <option value="yes">Yes — 30% ITC applies</option>
+              <option value="yes">Yes — pairing alone does not determine eligibility</option>
               <option value="no">No — standalone battery</option>
             </select>
           </div>
@@ -341,12 +341,12 @@
             </div>
           </div>
           <div class="field">
-            <label for="federalITC">Federal ITC</label>
+            <label for="federalITC">Federal ITC (historical)</label>
             <div class="input-wrap input-wrap--suffix">
-              <input class="input" id="federalITC" type="text" inputmode="numeric" value="30">
+              <input class="input" id="federalITC" type="text" inputmode="numeric" value="0">
               <span class="input-wrap__affix">%</span>
             </div>
-            <span class="field__hint">30% through 2032 when paired with solar or standalone ≥3 kWh.</span>
+            <span class="field__hint">Leave at zero for new projects. Enter only a verified historical credit.</span>
           </div>
           <div class="field">
             <label for="demandSavings">Utility demand charge savings</label>
@@ -401,26 +401,14 @@
     </section>
 
     <section class="container prose">
-      <h2>Worked example: how the peak-to-off-peak spread drives payback</h2>
-      <p>A home battery earns most of its return through <em>arbitrage</em> — charging when electricity is cheap (off-peak or from your own solar) and discharging during expensive peak hours. The size of that price gap is what makes or breaks the economics. To show it, we held the calculator's defaults constant — a <strong>13.5 kWh battery</strong> costing $10,000 plus $3,500 installation, cycled once daily, paired with solar so the 30% ITC applies, plus $200/year of outage-backup value — and varied only the peak and off-peak rates. The ITC brings the net cost to <strong>$9,450</strong> in each case.</p>
-      <table>
-        <caption class="muted" style="text-align:left;margin-bottom:var(--space-2)">$9,450 net cost after ITC — annual savings and payback by rate spread</caption>
-        <thead>
-          <tr><th scope="col">Peak / off-peak rate</th><th scope="col">Spread</th><th scope="col">Annual savings</th><th scope="col">Payback</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>$0.25 / $0.12</td><td>$0.13</td><td>$674</td><td>15+ years</td></tr>
-          <tr><td>$0.35 / $0.12 (default)</td><td>$0.23</td><td>$1,040</td><td>9.7 years</td></tr>
-          <tr><td>$0.45 / $0.15</td><td>$0.30</td><td>$1,295</td><td>7.7 years</td></tr>
-          <tr><td>$0.60 / $0.18</td><td>$0.42</td><td>$1,733</td><td>5.7 years</td></tr>
-        </tbody>
-      </table>
-      <p>The message is clear: a battery only pays for itself quickly where the peak-to-off-peak spread is wide. With a narrow $0.13 spread, payback stretches past the battery's 15-year useful life — the arbitrage alone doesn't justify the cost. But on a steep time-of-use plan with a $0.42 spread (increasingly common in California and the Northeast), the same battery pays back in under six years. If your utility charges a flat rate all day, a battery bought purely for savings rarely makes financial sense; its value then comes from backup power and solar self-consumption instead. Check whether a time-of-use plan is available to you before modeling arbitrage savings.</p>
+      <h2>Worked example without a federal credit</h2>
+      <p>Shifting 10 kWh daily from a $0.15 rate to avoid a $0.35 rate saves $730 in the first year before losses. Adding $200 of backup value raises modeled benefits to $930, but only $730 reduces the bill.</p>
+      <p>For a $13,500 installation, even 15 years at $730 would return only $10,950 before degradation. Set backup and demand savings to zero to isolate energy savings. The model ignores conversion losses.</p>
 
       <h2>Common mistakes to avoid</h2>
       <p>Battery ROI is the hardest of the home-energy calculations to get right. These are the traps.</p>
       <ul>
-        <li><strong>Expecting the ITC without solar.</strong> The 30% federal credit applies to standalone storage since 2023, but pairing with solar is the cleanest way to qualify. Confirm your installation's eligibility — it changes net cost by thousands.</li>
+        <li><strong>Counting an expired incentive.</strong> Section 25D does not cover battery installations completed after December 31, 2025, with or without solar.</li>
         <li><strong>Assuming a flat electricity rate saves money.</strong> Arbitrage needs a peak/off-peak price gap. On a flat-rate plan there's nothing to arbitrage, and the battery's payback depends entirely on backup value.</li>
         <li><strong>Overcounting backup value.</strong> Outage-avoidance is real but hard to quantify. Putting a large dollar figure on it can make a marginal battery look profitable on paper when it isn't in cash terms.</li>
         <li><strong>Ignoring round-trip losses and degradation.</strong> Batteries lose a few percent of energy each charge cycle and capacity each year. A model that assumes perfect efficiency overstates savings.</li>
@@ -439,9 +427,9 @@
 
     <section class="container prose">
       <h2>Frequently asked questions</h2>
-      <details><summary>Is a home battery worth it?</summary><p>It depends on your rate spread. A $0.20+/kWh difference between peak and off-peak rates, combined with the 30% ITC, can produce payback in 5–8 years. Flat-rate utility customers see less financial benefit.</p></details>
-      <details><summary>How much does a Tesla Powerwall 3 cost?</summary><p>The unit costs $9,500–$12,000 plus $2,500–$4,500 installation. After the 30% ITC (when paired with solar), net cost is typically $8,400–$11,550.</p></details>
-      <details><summary>Does the federal tax credit apply to batteries?</summary><p>Yes. Under the IRA, batteries ≥3 kWh qualify for the 30% ITC whether paired with solar or standalone (as of 2023).</p></details>
+      <details><summary>Is a home battery worth it?</summary><p>Shifting 10 kWh daily from a $0.15 rate to avoid a $0.35 rate saves $730 in the first year before losses. Adding $200 of backup value raises modeled benefits to $930, but only $730 reduces the bill.</p></details>
+      <details><summary>How much does a Tesla Powerwall 3 cost?</summary><p>Request an itemized installed quote including gateway hardware, permits and labor. Enter the battery price and installation separately to avoid counting labor twice.</p></details>
+      <details><summary>Does the federal tax credit apply to batteries?</summary><p>Section 25D does not cover battery installations completed after December 31, 2025, with or without solar.</p></details>
       <details><summary>How long do home batteries last?</summary><p>Most are warrantied for 10 years / 4,000+ cycles with ≥70% capacity retention. Real-world lifespan is often 12–15 years with moderate daily cycling.</p></details>
       <details><summary>What is peak/off-peak arbitrage?</summary><p>Charging cheap (off-peak) and discharging expensive (peak). If you shift 10 kWh/day across a $0.23/kWh rate gap, that's $2.30/day or ~$840/year in savings.</p></details>
     </section>

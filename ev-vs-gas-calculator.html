@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EV vs Gas Car Cost Calculator — 5-Year Total Comparison | USFinCalc</title>
-  <meta name="description" content="Compare the 5-year total cost of an electric vehicle vs. a gas car. Includes fuel, maintenance, insurance, tax credits, and the $7,500 federal EV credit.">
+  <meta name="description" content="Compare five years of EV and gas car costs including purchase, fuel, maintenance and insurance differences.">
   <link rel="canonical" href="https://usfincalc.com/ev-vs-gas-calculator">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="USFinCalc">
   <meta property="og:title" content="EV vs Gas Car Cost Calculator — 5-Year Comparison">
-  <meta property="og:description" content="Compare 5-year total cost of ownership: fuel, maintenance, insurance, and tax credits.">
+  <meta property="og:description" content="Compare five years of EV and gas car costs including purchase, fuel, maintenance and insurance differences.">
   <meta property="og:url" content="https://usfincalc.com/ev-vs-gas-calculator">
   <meta property="og:image" content="https://usfincalc.com/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EV vs Gas Car Cost Calculator — 5-Year Comparison">
-  <meta name="twitter:description" content="Compare 5-year total cost of ownership: fuel, maintenance, insurance, and tax credits.">
+  <meta name="twitter:description" content="Compare five years of EV and gas car costs including purchase, fuel, maintenance and insurance differences.">
   <meta name="twitter:image" content="https://usfincalc.com/assets/img/og-default.png">
 
   <link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,7 +99,7 @@
           "name": "Is an electric car cheaper to own than a gas car?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In most cases, yes. EVs like the Tesla Model 3, Hyundai Ioniq 5, and Chevy Equinox EV have lower fuel and maintenance costs. Combined with the $7,500 federal tax credit, many EVs reach total-cost parity within 2 to 3 years."
+            "text": "A $35,000 EV starts $3,000 above a $32,000 gas car. At 12,000 miles per year, 28 mpg and $3.50 per gallon cost $1,500. At 3.5 miles per kWh and $0.16 per kWh, charging costs about $549."
           }
         },
         {
@@ -115,7 +115,7 @@
           "name": "What is the federal EV tax credit for 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Up to $7,500 for new EVs meeting domestic content and assembly requirements under the Inflation Reduction Act. Income caps apply: $150,000 AGI for single filers, $300,000 for joint. Vehicle MSRP caps: $55,000 for sedans, $80,000 for SUVs and trucks."
+            "text": "Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements."
           }
         },
         {
@@ -148,7 +148,7 @@
         {
           "@type": "HowToStep",
           "name": "Enter vehicle prices",
-          "text": "Enter purchase prices for both vehicles and any tax credits."
+          "text": "Use zero federal credit for current purchases and check any local incentives separately."
         },
         {
           "@type": "HowToStep",
@@ -244,7 +244,7 @@
       <h1>EV vs Gas Car Cost Calculator</h1>
       <p class="muted prose" style="font-size:var(--font-size-sm);margin-top:var(--space-2)">By <a href="/about" rel="author">Baolin Gong, AFP</a> · Founder, USFinCalc · Reviewed against primary sources (IRS, SSA, state revenue authorities).</p>
       <p id="tldr" class="prose" style="margin-top:var(--space-2)">
-        Compare the true 5-year cost of owning an electric vehicle — like the Tesla Model 3, Hyundai Ioniq 5, or Chevy Equinox EV — against a comparable gas car. This calculator includes purchase price, fuel, maintenance, insurance, the <strong>$7,500 federal EV tax credit</strong>, and annual fuel-price escalation.
+        Compare five years of EV and gas car costs including purchase, fuel, maintenance and insurance differences. Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements. <a href="https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after">IRS eligibility guidance</a>.
       </p>
     </div>
 
@@ -325,12 +325,12 @@
             </div>
           </div>
           <div class="field">
-            <label for="evCredit">Federal EV tax credit</label>
+            <label for="evCredit">Federal EV tax credit (historical)</label>
             <div class="input-wrap input-wrap--prefix">
               <span class="input-wrap__affix">$</span>
-              <input class="input" id="evCredit" type="text" inputmode="numeric" value="7500">
+              <input class="input" id="evCredit" type="text" inputmode="numeric" value="0">
             </div>
-            <span class="field__hint">Up to $7,500. Income and MSRP caps apply.</span>
+            <span class="field__hint">Leave at zero for new purchases. Enter only a verified historical credit.</span>
           </div>
           <div class="field">
             <label for="stateIncentive">State EV incentive</label>
@@ -406,7 +406,7 @@
       <dl class="breakdown">
         <div class="breakdown__row"><dt>Fuel cost gap</dt><dd>Electricity is typically 60–70% cheaper per mile than gasoline</dd></div>
         <div class="breakdown__row"><dt>Maintenance</dt><dd>No oil changes, fewer brake jobs, no transmission service — EVs save $400–$800/year</dd></div>
-        <div class="breakdown__row"><dt>Tax credits</dt><dd>The $7,500 federal credit closes most of the purchase-price gap on day one</dd></div>
+        <div class="breakdown__row"><dt>Tax credits</dt><dd>Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements.</dd></div>
         <div class="breakdown__row"><dt>Insurance</dt><dd>EV premiums are $100–$300/year higher due to repair complexity</dd></div>
       </dl>
 
@@ -415,26 +415,14 @@
     </section>
 
     <section class="container prose">
-      <h2>Worked example: how mileage changes the 5-year math</h2>
-      <p>Because an EV's advantage comes mainly from cheaper fuel, the more you drive, the faster it pulls ahead. To show this, we held every other input at the calculator's defaults — a <strong>$35,000 EV</strong> (after the full $7,500 federal credit, a $27,500 net price) at 3.5 mi/kWh and $0.16/kWh electricity, versus a <strong>$32,000 gas car</strong> at 28 MPG and $3.50/gallon, with EV maintenance $600/yr lower and insurance $200/yr higher — and varied only annual mileage.</p>
-      <table>
-        <caption class="muted" style="text-align:left;margin-bottom:var(--space-2)">5-year total cost of ownership by annual mileage (all other inputs at default)</caption>
-        <thead>
-          <tr><th scope="col">Annual miles</th><th scope="col">EV 5-yr cost</th><th scope="col">Gas 5-yr cost</th><th scope="col">EV saves</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>8,000</td><td>$33,442</td><td>$43,309</td><td>$9,868</td></tr>
-          <tr><td>12,000 (default)</td><td>$34,412</td><td>$45,964</td><td>$11,551</td></tr>
-          <tr><td>15,000</td><td>$35,141</td><td>$47,955</td><td>$12,814</td></tr>
-          <tr><td>20,000</td><td>$36,354</td><td>$51,273</td><td>$14,919</td></tr>
-        </tbody>
-      </table>
-      <p>With the full $7,500 credit applied, the EV starts cheaper than the gas car on total cost and stays ahead in every mileage scenario — break-even lands in year one. A 20,000-mile-a-year driver saves roughly 50% more over five years than an 8,000-mile driver, purely from the widening fuel gap. The credit matters enormously here: remove it, and the EV starts $7,500 behind, pushing break-even out by two to three years. Enter your actual purchase prices and confirm whether the vehicle you want qualifies for the credit before trusting the headline number.</p>
+      <h2>Worked example without a federal credit</h2>
+      <p>A $35,000 EV starts $3,000 above a $32,000 gas car. At 12,000 miles per year, 28 mpg and $3.50 per gallon cost $1,500. At 3.5 miles per kWh and $0.16 per kWh, charging costs about $549.</p>
+      <p>With $600 lower maintenance and $200 higher insurance, the EV saves about $1,351 in year one. At constant rates it recovers the premium during year three. Financing, resale and charger installation are excluded.</p>
 
       <h2>Common mistakes to avoid</h2>
       <p>Total-cost-of-ownership comparisons go wrong in predictable ways. Watch for these.</p>
       <ul>
-        <li><strong>Assuming every EV gets the $7,500 credit.</strong> The federal credit has price caps, income limits, and North American assembly and battery-sourcing rules. Many models qualify for only $3,750 or nothing. Check the current eligibility list before assuming the full amount.</li>
+        <li><strong>Counting an expired incentive.</strong> Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements.</li>
         <li><strong>Comparing sticker prices instead of total cost.</strong> An EV can cost more upfront yet less over five years once fuel and maintenance are included. The purchase price alone is misleading.</li>
         <li><strong>Using the national average electricity rate.</strong> Home charging at $0.16/kWh is very different from relying on public DC fast charging at $0.40–$0.60/kWh, which can erase much of the fuel advantage. Model the way you'll actually charge.</li>
         <li><strong>Ignoring the resale and battery question.</strong> This five-year comparison stops before major battery concerns typically arise, but resale values differ by model — a factor worth researching separately for the specific cars you're weighing.</li>
@@ -444,7 +432,7 @@
       <h3>Key terms explained</h3>
       <dl class="breakdown">
         <div class="breakdown__row"><dt>mi/kWh (miles per kilowatt-hour)</dt><dd>An EV's efficiency measure — how far it travels on one kWh of electricity. A typical sedan does 3.5–4 mi/kWh; trucks around 2 mi/kWh.</dd></div>
-        <div class="breakdown__row"><dt>Federal EV tax credit</dt><dd>Up to $7,500 for qualifying new EVs, subject to price caps, buyer income limits, and North American assembly and battery-sourcing rules.</dd></div>
+        <div class="breakdown__row"><dt>Federal EV tax credit</dt><dd>Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements.</dd></div>
         <div class="breakdown__row"><dt>Total cost of ownership (TCO)</dt><dd>The full five-year cost of a vehicle — purchase price, fuel, maintenance, and insurance combined — not just the sticker price.</dd></div>
         <div class="breakdown__row"><dt>Cost per mile</dt><dd>Total ownership cost divided by miles driven, letting you compare an EV and a gas car on equal footing regardless of how much you drive.</dd></div>
         <div class="breakdown__row"><dt>Break-even year</dt><dd>The year in which the EV's cumulative total cost drops below the gas car's, after which the EV stays cheaper.</dd></div>
@@ -453,9 +441,9 @@
 
     <section class="container prose">
       <h2>Frequently asked questions</h2>
-      <details><summary>Is an electric car cheaper to own than a gas car?</summary><p>In most cases over 5 years, yes. Lower fuel and maintenance costs plus the federal tax credit typically offset a higher sticker price within 2–3 years.</p></details>
+      <details><summary>Is an electric car cheaper to own than a gas car?</summary><p>A $35,000 EV starts $3,000 above a $32,000 gas car. At 12,000 miles per year, 28 mpg and $3.50 per gallon cost $1,500. At 3.5 miles per kWh and $0.16 per kWh, charging costs about $549.</p></details>
       <details><summary>How much does it cost to charge an EV vs. filling up with gas?</summary><p>At national average rates, an EV costs about $0.04–$0.05 per mile in electricity. A 28 MPG gas car at $3.50/gallon costs about $0.13 per mile — roughly 3x more.</p></details>
-      <details><summary>What is the federal EV tax credit for 2026?</summary><p>Up to $7,500 for qualifying new EVs under the Inflation Reduction Act. Income limits apply ($150K single, $300K joint) and the vehicle MSRP must be under $55K for sedans or $80K for SUVs/trucks.</p></details>
+      <details><summary>What is the federal EV tax credit for 2026?</summary><p>Section 30D does not cover new vehicles acquired after September 30, 2025. For later delivery, check the IRS binding contract and payment requirements.</p></details>
       <details><summary>Are EV maintenance costs really lower?</summary><p>Yes. EVs skip oil changes, have fewer brake replacements thanks to regenerative braking, and have no transmission. Average annual maintenance is $600–$800 vs. $1,000–$1,400 for gas vehicles.</p></details>
       <details><summary>Does this include depreciation?</summary><p>No. Depreciation varies widely by make, model, and market conditions. This calculator focuses on out-of-pocket operating costs where EVs have a structural advantage.</p></details>
     </section>
@@ -520,7 +508,7 @@
         </div>
       </div>
       <p class="site-footer__disclaimer">
-        USFinCalc provides free estimates for informational purposes only and is not financial or automotive advice. Actual costs vary by vehicle, driving habits, local energy prices, and available incentives. The federal EV tax credit is subject to income and MSRP limits — confirm eligibility with the IRS or a tax professional.
+        USFinCalc provides free estimates for informational purposes only and is not financial or automotive advice. Actual costs vary by vehicle, driving habits, local energy prices, and available incentives.
       </p>
     </div>
   </footer>

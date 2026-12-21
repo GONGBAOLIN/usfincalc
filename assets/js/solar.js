@@ -9,7 +9,7 @@
   var el = {};
 
   function compute(i) {
-    var itcCredit = i.systemCost * (i.federalITC / 100);
+    var itcCredit = i.systemCost * ((i.federalITC || 0) / 100);
     var netCost = Math.max(0, i.systemCost - itcCredit - i.stateIncentive);
 
     var year1kWh = i.systemSize * i.sunHours;
@@ -68,7 +68,7 @@
       sunHours: U.readField(el.sunHours, { min: 800, max: 2600, fallback: 1600 }).value,
       degradation: U.readField(el.degradation, { min: 0, max: 5, fallback: 0.5 }).value,
       netMetering: U.readField(el.netMetering, { min: 0, max: 100, fallback: 100 }).value,
-      federalITC: U.readField(el.federalITC, { min: 0, max: 100, fallback: 30 }).value,
+      federalITC: U.readField(el.federalITC, { min: 0, max: 100, fallback: 0 }).value,
       stateIncentive: U.readField(el.stateIncentive, { min: 0, fallback: 0 }).value,
       annualIncrease: U.readField(el.annualIncrease, { min: 0, max: 15, fallback: 3 }).value,
       purchaseMethod: el.purchaseMethod.value,

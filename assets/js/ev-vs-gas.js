@@ -10,7 +10,7 @@
 
   function compute(i) {
     var years = 5;
-    var evNetPrice = Math.max(0, i.evPrice - i.evCredit - i.stateIncentive);
+    var evNetPrice = Math.max(0, i.evPrice - (i.evCredit || 0) - i.stateIncentive);
     var gasCarPrice = i.gasCarPrice;
 
     var evCumulative = [];
@@ -75,7 +75,7 @@
       evEfficiency: U.readField(el.evEfficiency, { min: 1, max: 8, fallback: 3.5 }).value,
       evPrice: U.readField(el.evPrice, { min: 0, fallback: 35000 }).value,
       gasCarPrice: U.readField(el.gasCarPrice, { min: 0, fallback: 32000 }).value,
-      evCredit: U.readField(el.evCredit, { min: 0, max: 7500, fallback: 7500 }).value,
+      evCredit: U.readField(el.evCredit, { min: 0, max: 7500, fallback: 0 }).value,
       stateIncentive: U.readField(el.stateIncentive, { min: 0, fallback: 0 }).value,
       evMaintenance: U.readField(el.evMaintenance, { min: 0, fallback: 600 }).value,
       gasMaintenance: U.readField(el.gasMaintenance, { min: 0, fallback: 1200 }).value,

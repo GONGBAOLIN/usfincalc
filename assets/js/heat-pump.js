@@ -26,7 +26,7 @@
   };
 
   function compute(i) {
-    var netCost = Math.max(0, i.installCost - i.federalCredit - i.stateRebate);
+    var netCost = Math.max(0, i.installCost - (i.federalCredit || 0) - i.stateRebate);
 
     var heatPumpCOP = i.hspf / 3.412;
     var existingEff = i.existingEfficiency / 100;
@@ -87,7 +87,7 @@
       installCost: U.readField(el.installCost, { min: 0, fallback: 12000 }).value,
       existingEfficiency: U.readField(el.existingEfficiency, { min: 40, max: 100, fallback: 80 }).value,
       climateZone: el.climateZone.value,
-      federalCredit: U.readField(el.federalCredit, { min: 0, max: 2000, fallback: 2000 }).value,
+      federalCredit: U.readField(el.federalCredit, { min: 0, max: 2000, fallback: 0 }).value,
       stateRebate: U.readField(el.stateRebate, { min: 0, fallback: 0 }).value
     };
   }

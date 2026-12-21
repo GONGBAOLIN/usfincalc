@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Heat Pump Savings Calculator — Payback Period & Annual Savings | USFinCalc</title>
-  <meta name="description" content="Calculate heat pump savings vs. gas, oil, or propane. See your payback period, 15-year savings, and CO2 reduction including the $2,000 federal 25C tax credit.">
+  <meta name="description" content="Estimate heat pump payback using installed cost, rebates and modeled annual savings.">
   <link rel="canonical" href="https://usfincalc.com/heat-pump-calculator">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="USFinCalc">
   <meta property="og:title" content="Heat Pump Savings Calculator — Payback & CO2 Reduction">
-  <meta property="og:description" content="See your payback period, 15-year savings, and CO2 reduction vs. gas, oil, or propane heating.">
+  <meta property="og:description" content="Estimate heat pump payback using installed cost, rebates and modeled annual savings.">
   <meta property="og:url" content="https://usfincalc.com/heat-pump-calculator">
   <meta property="og:image" content="https://usfincalc.com/assets/img/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Heat Pump Savings Calculator — Payback & CO2 Reduction">
-  <meta name="twitter:description" content="See your payback period, 15-year savings, and CO2 reduction vs. gas, oil, or propane heating.">
+  <meta name="twitter:description" content="Estimate heat pump payback using installed cost, rebates and modeled annual savings.">
   <meta name="twitter:image" content="https://usfincalc.com/assets/img/og-default.png">
 
   <link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,7 +99,7 @@
           "name": "How much can a heat pump save per year?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A heat pump typically saves 30% to 60% on heating costs compared to a gas furnace, and 20% to 40% on cooling vs. a standard central AC. Annual savings range from $500 to $2,000 depending on climate, fuel prices, and system efficiency."
+            "text": "For a $12,000 installation, $1,200 in annual savings implies ten years to recover the cost. A confirmed $1,800 local rebate cuts that to 8.5 years. At $600 annual savings the same rebated project takes 17 years."
           }
         },
         {
@@ -107,7 +107,7 @@
           "name": "What is the federal heat pump tax credit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under Section 25C of the Inflation Reduction Act, qualifying heat pumps are eligible for a tax credit of up to $2,000 per year. The system must meet ENERGY STAR Most Efficient criteria or CEE Tier 1 requirements."
+            "text": "Section 25C does not cover heat pumps placed in service after December 31, 2025."
           }
         },
         {
@@ -153,7 +153,7 @@
         {
           "@type": "HowToStep",
           "name": "Enter costs and incentives",
-          "text": "Enter installation cost, the $2,000 federal credit, and any state rebates."
+          "text": "Use zero federal credit for current purchases and check any local incentives separately."
         },
         {
           "@type": "HowToStep",
@@ -244,7 +244,7 @@
       <h1>Heat Pump Savings Calculator</h1>
       <p class="muted prose" style="font-size:var(--font-size-sm);margin-top:var(--space-2)">By <a href="/about" rel="author">Baolin Gong, AFP</a> · Founder, USFinCalc · Reviewed against primary sources (IRS, SSA, state revenue authorities).</p>
       <p id="tldr" class="prose" style="margin-top:var(--space-2)">
-        See how much a heat pump can save you compared to gas, oil, propane, or electric resistance heating. This calculator estimates your annual savings, payback period after the <strong>$2,000 federal 25C tax credit</strong>, 15-year total savings, and CO2 reduction based on your climate zone and current system efficiency.
+        Estimate heat pump payback using installed cost, rebates and modeled annual savings. Section 25C does not cover heat pumps placed in service after December 31, 2025. <a href="https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit">IRS eligibility guidance</a>.
       </p>
     </div>
 
@@ -343,12 +343,12 @@
             </select>
           </div>
           <div class="field">
-            <label for="federalCredit">Federal 25C tax credit</label>
+            <label for="federalCredit">Federal 25C tax credit (historical)</label>
             <div class="input-wrap input-wrap--prefix">
               <span class="input-wrap__affix">$</span>
-              <input class="input" id="federalCredit" type="text" inputmode="numeric" value="2000">
+              <input class="input" id="federalCredit" type="text" inputmode="numeric" value="0">
             </div>
-            <span class="field__hint">Up to $2,000/year for qualifying heat pumps under the IRA.</span>
+            <span class="field__hint">Leave at zero for new projects. Enter only a verified historical credit.</span>
           </div>
           <div class="field">
             <label for="stateRebate">State/utility rebate</label>
@@ -395,7 +395,7 @@
         <div class="breakdown__row"><dt>SEER</dt><dd>Higher SEER = more efficient cooling. Replaces your AC and furnace in one unit.</dd></div>
         <div class="breakdown__row"><dt>Climate zone</dt><dd>Warmer zones get more cooling benefit; colder zones get more heating benefit.</dd></div>
         <div class="breakdown__row"><dt>Existing system</dt><dd>Replacing an old 60% AFUE furnace saves far more than replacing a 95% condensing unit.</dd></div>
-        <div class="breakdown__row"><dt>Federal credit</dt><dd>$2,000/year for ENERGY STAR Most Efficient heat pumps under Section 25C.</dd></div>
+        <div class="breakdown__row"><dt>Federal credit</dt><dd>Section 25C does not cover heat pumps placed in service after December 31, 2025.</dd></div>
       </dl>
 
       <h3>Cold-climate performance</h3>
@@ -403,27 +403,14 @@
     </section>
 
     <section class="container prose">
-      <h2>Worked example: how your climate zone drives savings</h2>
-      <p>A heat pump replaces both your heating system and your air conditioner, so its payback depends heavily on how much heating your climate demands. To illustrate, we held the calculator's defaults constant — a <strong>$12,000 installation</strong> replacing an 80%-efficient gas furnace, with a high-efficiency HSPF 10 / SEER 20 heat pump, $1,800 annual heating spend and $600 cooling spend — and varied only the IECC climate zone. The $2,000 federal credit under Section 25C brings the net cost to <strong>$10,000</strong> in each case.</p>
-      <table>
-        <caption class="muted" style="text-align:left;margin-bottom:var(--space-2)">$10,000 net cost, gas baseline — annual savings and payback by climate zone</caption>
-        <thead>
-          <tr><th scope="col">Climate zone</th><th scope="col">Annual savings</th><th scope="col">Payback</th><th scope="col">15-year savings</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Zone 2 (Deep South, e.g. Houston)</td><td>$1,079</td><td>9.3 years</td><td>$16,188</td></tr>
-          <tr><td>Zone 3 (e.g. Atlanta)</td><td>$1,299</td><td>7.7 years</td><td>$19,484</td></tr>
-          <tr><td>Zone 4 (Mid-Atlantic, e.g. DC)</td><td>$1,519</td><td>6.6 years</td><td>$22,780</td></tr>
-          <tr><td>Zone 5 (e.g. Chicago)</td><td>$1,738</td><td>5.8 years</td><td>$26,076</td></tr>
-          <tr><td>Zone 6 (e.g. Minneapolis)</td><td>$1,958</td><td>5.1 years</td><td>$29,372</td></tr>
-        </tbody>
-      </table>
-      <p>Counterintuitively, colder climates often see <em>faster</em> payback: a Minneapolis home with a big heating load has more expensive heating to displace, so the heat pump's efficiency edge translates into larger dollar savings each year. Warmer Zone 2 homes save less because they don't heat much in the first place — though they still gain an efficient air conditioner. The takeaway is that a heat pump's economics track your heating demand, not just the equipment. Enter your own heating and cooling spend from a year of utility bills for the most accurate estimate.</p>
+      <h2>Worked example without a federal credit</h2>
+      <p>For a $12,000 installation, $1,200 in annual savings implies ten years to recover the cost. A confirmed $1,800 local rebate cuts that to 8.5 years. At $600 annual savings the same rebated project takes 17 years.</p>
+      <p>This efficiency comparison does not convert gas prices to electricity costs. The fuel price field does not change savings. Check projected electricity use against your local tariff before relying on payback.</p>
 
       <h2>Common mistakes to avoid</h2>
       <p>Heat-pump savings estimates go astray in a few common ways.</p>
       <ul>
-        <li><strong>Assuming the full $2,000 federal credit automatically.</strong> The Section 25C credit covers 30% of project cost up to $2,000, and only for equipment meeting the CEE's highest efficiency tier. A budget unit may not qualify. Confirm the model's certification before counting on it.</li>
+        <li><strong>Counting an expired incentive.</strong> Section 25C does not cover heat pumps placed in service after December 31, 2025.</li>
         <li><strong>Comparing against an already-efficient system.</strong> Savings are largest when replacing electric resistance heat or an old, low-efficiency furnace. If your current furnace is 95%+ efficient and gas is cheap locally, the heating savings shrink.</li>
         <li><strong>Overlooking electricity vs. fuel prices.</strong> A heat pump shifts your heating from gas, oil, or propane onto electricity. In areas with high electricity rates and cheap natural gas, the operating-cost savings can be smaller than expected.</li>
         <li><strong>Ignoring backup heat in cold zones.</strong> In Zones 6–7, plan for supplemental heat on the coldest days. Budget for it rather than assuming the heat pump alone covers 100% of demand.</li>
@@ -435,15 +422,15 @@
         <div class="breakdown__row"><dt>HSPF (Heating Seasonal Performance Factor)</dt><dd>A heat pump's seasonal heating efficiency. Higher is cheaper to run; the federal minimum is 8.8 and efficient models reach 10–14.</dd></div>
         <div class="breakdown__row"><dt>SEER (Seasonal Energy Efficiency Ratio)</dt><dd>The cooling-mode counterpart to HSPF. Higher SEER means more efficient air conditioning.</dd></div>
         <div class="breakdown__row"><dt>COP (Coefficient of Performance)</dt><dd>The ratio of heat delivered to electricity consumed. A COP of 3 means three units of heat per unit of electricity — the source of a heat pump's savings.</dd></div>
-        <div class="breakdown__row"><dt>Section 25C credit</dt><dd>A federal tax credit covering 30% of a qualifying heat pump project, up to $2,000 per year, for equipment meeting the highest CEE efficiency tier.</dd></div>
+        <div class="breakdown__row"><dt>Section 25C credit</dt><dd>Section 25C does not cover heat pumps placed in service after December 31, 2025.</dd></div>
         <div class="breakdown__row"><dt>Climate zone</dt><dd>The IECC classification of your region's heating and cooling demand, which determines how much energy a heat pump can save.</dd></div>
       </dl>
     </section>
 
     <section class="container prose">
       <h2>Frequently asked questions</h2>
-      <details><summary>How much can a heat pump save per year?</summary><p>Typically $500 to $2,000 per year depending on climate, fuel prices, and system efficiency. Homes replacing oil or propane see the largest savings.</p></details>
-      <details><summary>What is the federal heat pump tax credit?</summary><p>Up to $2,000/year under Section 25C for qualifying heat pumps meeting ENERGY STAR Most Efficient or CEE Tier 1 criteria.</p></details>
+      <details><summary>How much can a heat pump save per year?</summary><p>For a $12,000 installation, $1,200 in annual savings implies ten years to recover the cost. A confirmed $1,800 local rebate cuts that to 8.5 years. At $600 annual savings the same rebated project takes 17 years.</p></details>
+      <details><summary>What is the federal heat pump tax credit?</summary><p>Section 25C does not cover heat pumps placed in service after December 31, 2025.</p></details>
       <details><summary>Do heat pumps work in cold climates?</summary><p>Yes. Cold-climate models operate efficiently to −15°F and cover 90%+ of heating hours without backup in Zones 5–6. Zone 7 may need supplemental heat on the coldest days.</p></details>
       <details><summary>What is HSPF and why does it matter?</summary><p>HSPF measures seasonal heating efficiency. Higher = cheaper to heat. Minimum federal standard is 8.8; efficient models range from 10 to 14.</p></details>
       <details><summary>Is a heat pump cheaper to run than gas?</summary><p>Usually yes, because a COP of 3 means you get 3x the heating per dollar of electricity compared to burning gas at 100% efficiency. The crossover depends on local gas vs. electricity pricing.</p></details>
