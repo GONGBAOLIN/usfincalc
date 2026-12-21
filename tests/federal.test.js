@@ -41,7 +41,25 @@ test('RSU flat supplemental withholding and remaining Social Security room', () 
 });
 test('HSA family and self-only caps, direct contribution', () => {
   const hsa = window.USFC_hsa.compute;
-  assert.equal(hsa({coverage:'family',age:54,contribution:9500}).contribution,8750);
+  assert.equal(hsa({coverage:'family',income:90000,age:54,contribution:9500}).contribution,8750);
   assert.equal(hsa({age:55}).limit,5400);
   assert.equal(hsa({income:90000,payroll:false}).ficaSavings,0);
+});
+test('payroll contributions and growth cannot exceed available wages at zero return for one year', () => {
+  const r = window.USFC_hsa.compute({income:1000, contribution:4400, years:1, stateRatePct:5});
+  assert.equal(r.cappedAtWages,true);
+  assert.equal(r.contribution,1000);
+  assert.equal(r.ficaSavings,76.5);
+  assert.equal(r.stateSavings,50);
+  assert.equal(r.growth,1000);
+  assert.equal(window.USFC_hsa.compute({income:0, contribution:4400}).totalSavings,0);
+  assert.equal(window.USFC_hsa.compute({income:0, contribution:4400, payroll:false}).contribution,4400);
+});
+test('only the portion below the Social Security base saves 6.2%', () => {
+  const r = window.USFC_hsa.compute({income:185500, contribution:2000});
+  assert.equal(r.ficaSavings,91);
+});
+test('joint Medicare liability begins above $250,000, independent of withholding', () => {
+  assert.equal(pay({salary:251000, filingStatus:'married'}).medicare,3648.5);
+  assert.equal(pay({salary:251000, filingStatus:'single'}).medicare,4098.5);
 });

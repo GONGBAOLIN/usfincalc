@@ -113,7 +113,7 @@
           "name": "Do HSA contributions avoid Social Security and Medicare tax?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only when contributed through payroll deduction under your employer's cafeteria plan. Those contributions skip the 7.65% employee FICA tax in addition to income tax. Contributions you make directly and deduct on your tax return save income tax but not FICA."
+            "text": "Only when contributed through payroll deduction under your employer's cafeteria plan. Those contributions can save up to 7.65% in regular employee payroll taxes in addition to income tax. Contributions you make directly and deduct on your tax return save income tax but not FICA."
           }
         },
         {
@@ -242,7 +242,7 @@
       <h1>HSA Tax Savings Calculator</h1>
       <p class="muted prose" style="font-size:var(--font-size-sm);margin-top:var(--space-2)">By <a href="/about" rel="author">Baolin Gong</a> · Founder, USFinCalc · <a href="/contact">Report a calculation or source issue</a></p>
       <p id="tldr" class="prose" style="margin-top:var(--space-2)">
-        A Health Savings Account (HSA) saves you money through a triple tax advantage: contributions are tax-deductible, the balance grows tax-free, and withdrawals for qualified medical expenses are tax-free. Contributing through payroll also avoids the <strong>7.65% FICA</strong> tax, so a contribution can save federal income tax, FICA, and state tax all at once. This calculator estimates your first-year savings and tax-free growth using 2026 limits.
+        A Health Savings Account (HSA) saves you money through a triple tax advantage: contributions are tax-deductible, the balance grows tax-free, and withdrawals for qualified medical expenses are tax-free. Contributing through payroll can also save <strong>up to 7.65% in regular payroll taxes</strong>, so a contribution can save federal income tax, FICA, and state tax all at once. This calculator estimates your first-year savings and tax-free growth using 2026 limits.
       </p>
       <p class="muted prose" style="margin-top:var(--space-2)">
         How much does a Health Savings Account save you? This shows your first-year <strong>federal, FICA, and state</strong> tax savings — plus the account's signature <strong>tax-free growth</strong> over time. 2026 limits.
@@ -326,7 +326,7 @@
                 <option value="yes" selected>Yes — pre-tax payroll deduction</option>
                 <option value="no">No — direct contribution, deducted on taxes</option>
               </select>
-              <span class="field__hint">Payroll deductions also skip FICA (7.65%).</span>
+              <span class="field__hint">Payroll contributions are limited here to your wages. We model regular Medicare and Social Security, excluding Additional Medicare Tax.</span>
             </div>
 
             <div class="field">
@@ -335,7 +335,7 @@
                 <input class="input" id="hsaStateRate" type="text" inputmode="decimal" value="0">
                 <span class="input-wrap__affix input-wrap__affix--suffix">%</span>
               </div>
-              <span class="field__hint">0% if your state has no income tax or follows the federal exclusion. CA/NJ tax HSA contributions.</span>
+              <span class="field__hint">Enter your marginal rate if your state excludes HSA contributions. Enter 0% if there is no state income tax or no HSA tax break.</span>
             </div>
 
             <div class="field field--inline">
@@ -386,7 +386,7 @@
 
     <section class="container prose" style="margin-top:var(--space-7)">
       <h2>How HSA tax savings work</h2>
-      <p>A Health Savings Account is the most tax-favored account in the US code, and this calculator quantifies why. When you contribute, three things happen. Your contribution lowers your taxable income, so you owe less federal income tax. If you contribute through payroll, the money also escapes the 7.65% FICA tax. And once inside, the balance grows tax-free and comes out tax-free for qualified medical expenses. The calculator adds up the first two effects for the current year and projects the third over time.</p>
+      <p>A Health Savings Account is the most tax-favored account in the US code, and this calculator quantifies why. When you contribute, three things happen. Your contribution lowers your taxable income, so you owe less federal income tax. If you contribute through payroll, regular payroll taxes can fall by up to 7.65% of the contribution. And once inside, the balance grows tax-free and comes out tax-free for qualified medical expenses. The calculator adds up the first two effects for the current year and projects the third over time.</p>
 
       <h2>2026 contribution limits</h2>
       <p>To contribute, you must be covered by a qualifying <strong>high-deductible health plan (HDHP)</strong> and have no disqualifying coverage. For 2026 the IRS limits are <strong>$4,400</strong> for self-only coverage and <strong>$8,750</strong> for family coverage. If you're <strong>55 or older</strong>, you can add a <strong>$1,000</strong> catch-up contribution. This tool caps your entry at the limit that matches your coverage and age and tells you when you've hit it.</p>
@@ -416,7 +416,7 @@
           <tr><td>$200,000</td><td>$1,056</td><td>$64</td><td>$1,120</td><td>25.4%</td></tr>
         </tbody>
       </table>
-      <p>Every dollar contributed comes back as 20–30 cents of tax savings in year one alone — before any tax-free growth. The discount rises with your marginal bracket, which is why it jumps from $50,000 (12% bracket) to $75,000 (22% bracket). It dips slightly at $200,000 because most of that income sits above the 2026 Social Security wage base of $184,500, so only the 1.45% Medicare portion of FICA is avoided rather than the full 7.65%. A family contributing the $8,750 family maximum at a 22% bracket would save roughly $2,594 in the first year. And this is only the first advantage — the same money then grows tax-free and comes out tax-free for qualified medical costs.</p>
+      <p>In these examples, each dollar contributed returns roughly 20–30 cents of tax savings in year one alone — before any tax-free growth. The discount rises with your marginal bracket, which is why it jumps from $50,000 (12% bracket) to $75,000 (22% bracket). It dips slightly at $200,000 because the entire $4,400 contribution comes from wages above the 2026 Social Security wage base of $184,500, so only the 1.45% Medicare portion of FICA is avoided rather than the full 7.65%. A family contributing the $8,750 family maximum at a 22% bracket would save roughly $2,594 in the first year. And this is only the first advantage — the same money then grows tax-free and comes out tax-free for qualified medical costs.</p>
 
       <h2>Common mistakes to avoid</h2>
       <p>The HSA is powerful but frequently misused. Avoid these.</p>
@@ -424,7 +424,7 @@
         <li><strong>Treating it like an FSA.</strong> HSA funds never expire and roll over every year. There's no "use it or lose it" — unspent money is yours for life and can be invested.</li>
         <li><strong>Spending it instead of investing it.</strong> The biggest long-term benefit is decades of tax-free growth. If you can pay current medical costs out of pocket, invest the HSA and let it compound.</li>
         <li><strong>Contributing without an eligible plan.</strong> You can only contribute while covered by a qualifying high-deductible health plan. Contributing without one triggers penalties.</li>
-        <li><strong>Missing the payroll-deduction FICA break.</strong> Contributing through your employer's payroll avoids the 7.65% FICA tax; contributing after the fact from your bank account does not. Route it through payroll when you can.</li>
+        <li><strong>Missing the payroll-deduction FICA break.</strong> Contributing through your employer's payroll can save up to 7.65% in regular payroll taxes; contributing after the fact from your bank account does not. Route it through payroll when you can.</li>
         <li><strong>Not saving receipts.</strong> You can reimburse yourself years later for medical costs paid out of pocket — but only if you kept the receipts. Store them for tax-free withdrawals down the road.</li>
       </ul>
 
@@ -432,7 +432,7 @@
       <dl class="breakdown">
         <div class="breakdown__row"><dt>Triple tax advantage</dt><dd>HSA contributions are pre-tax, growth is tax-free, and qualified medical withdrawals are tax-free — three breaks on the same dollar.</dd></div>
         <div class="breakdown__row"><dt>Contribution limit</dt><dd>The IRS annual maximum — $4,400 self-only or $8,750 family in 2026, plus a $1,000 catch-up at age 55+.</dd></div>
-        <div class="breakdown__row"><dt>FICA savings</dt><dd>Payroll HSA contributions also skip the 7.65% Social Security and Medicare tax, unlike an IRA or 401(k).</dd></div>
+        <div class="breakdown__row"><dt>FICA savings</dt><dd>Eligible payroll contributions can save 1.45% in Medicare tax plus 6.2% on wages below the Social Security cap.</dd></div>
         <div class="breakdown__row"><dt>HDHP</dt><dd>The high-deductible health plan you must be enrolled in to contribute to an HSA.</dd></div>
         <div class="breakdown__row"><dt>Effective discount</dt><dd>Total first-year tax savings as a percentage of the amount contributed — how much each dollar effectively costs you after taxes.</dd></div>
       </dl>
@@ -443,7 +443,7 @@
       <div class="faq">
         <details class="faq__item"><summary>What is the HSA triple tax advantage?</summary><div>An HSA is taxed favorably three times: contributions are pre-tax (lowering your taxable income, and avoiding FICA when made through payroll), the balance grows tax-free, and withdrawals for qualified medical expenses are tax-free. No other account combines all three.</div></details>
         <details class="faq__item"><summary>What are the 2026 HSA contribution limits?</summary><div>For 2026, the IRS limit is $4,400 for self-only coverage and $8,750 for family coverage. If you are age 55 or older, you can add a $1,000 catch-up contribution. You must be covered by a qualifying high-deductible health plan (HDHP) to contribute.</div></details>
-        <details class="faq__item"><summary>Do HSA contributions avoid Social Security and Medicare tax?</summary><div>Only when contributed through payroll deduction under your employer's cafeteria plan. Those contributions skip the 7.65% employee FICA tax in addition to income tax. Contributions you make directly and deduct on your tax return save income tax but not FICA.</div></details>
+        <details class="faq__item"><summary>Do HSA contributions avoid Social Security and Medicare tax?</summary><div>Only when contributed through payroll deduction under your employer's cafeteria plan. Those contributions can save up to 7.65% in regular employee payroll taxes in addition to income tax. Contributions you make directly and deduct on your tax return save income tax but not FICA.</div></details>
         <details class="faq__item"><summary>Does my state tax HSA contributions?</summary><div>Most states follow the federal rule and exclude HSA contributions from state income tax. A few — notably California and New Jersey — do not, so contributions are still subject to state tax there. Enter your state's marginal rate (or 0% if your state has no income tax or fully conforms) to estimate the state savings.</div></details>
         <details class="faq__item"><summary>Can I invest my HSA?</summary><div>Yes. Many HSA providers let you invest the balance above a small cash threshold in mutual funds or ETFs. Because growth and qualified withdrawals are tax-free, a long-invested HSA can become a powerful retirement-health account. This calculator projects that tax-free growth over the years you choose.</div></details>
       </div>

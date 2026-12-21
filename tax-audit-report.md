@@ -10,11 +10,11 @@ Scope covers the 2026 federal model shared by paycheck, capital gains, HSA and R
 
 ## Checks and remaining risk
 
-- [IRS Revenue Procedure 2025-19](https://www.irs.gov/irb/2025-21_IRB) supports $4,400 self-only and $8,750 family limits. HSA assumes full-year eligibility and available contribution room. Employer deposits, Medicare enrollment and Additional Medicare Tax savings are unmodeled. Payroll savings may be overstated if contributions exceed wages.
-- RSU tests check the model's supplemental withholding split and remaining Social Security wage base. These are regression checks only. Independently verify payroll constants against year-specific Publication 15 before release. Prior supplemental wages and aggregate withholding are unmodeled.
+- [IRS Revenue Procedure 2025-19](https://www.irs.gov/irb/2025-21_IRB) supports $4,400 self-only and $8,750 family limits. HSA assumes full-year eligibility and available contribution room. Employer deposits, Medicare enrollment and Additional Medicare Tax savings are unmodeled. Payroll contributions now stop at entered wages before computing taxes and growth. Direct contributions remain independent of payroll. A result note flags the wage cap. Corrected the state rate hint and qualified the 7.65% examples.
+- RSU tests check the model's supplemental withholding split and remaining Social Security wage base. Checked [2026 IRS Publication 15](https://www.irs.gov/pub/irs-prior/p15--2026.pdf), sections 7 and 9, for optional 22% supplemental withholding, mandatory 37% above $1 million in annual supplemental wages, employee Social Security at 6.2%, Medicare at 1.45% and Additional Medicare at 0.9%. The [SSA contribution base](https://www.ssa.gov/oact/cola/cbb.html) confirms $184,500 for 2026. Employer Additional Medicare withholding begins above $200,000 regardless of status. Paycheck and RSU model [annual liability](https://www.irs.gov/taxtopics/tc560) at $250,000 for joint returns and $200,000 for single and head of household. Prior supplemental wages and aggregate withholding are unmodeled.
 - Paycheck estimates annual liability allocated across pay periods. It does not model Form W-4 withholding. State tables and indirect tax assumptions in other planning tools have not been certified. No personalized filing advice or professional sign-off.
 
-Run `node --test tests/federal.test.js`. Six tests passed in the isolated tax worktree.
+Run `node --test tests/federal.test.js`. Nine tests passed in the isolated tax worktree.
 
 ## Residential energy and new EV purchases
 

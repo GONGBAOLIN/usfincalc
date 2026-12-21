@@ -11,7 +11,7 @@
 
    Method:
      limit = (coverage==='family' ? family : selfOnly) + (age>=55 ? catchUp : 0)
-     contribution capped at the limit.
+     contribution capped at the limit and, for payroll, available wages.
      Federal income-tax savings = tax(taxable) - tax(taxable - contribution),
        which correctly handles a contribution that spans a bracket boundary.
      FICA savings (payroll only): SS 6.2% up to the wage base + Medicare 1.45%.
@@ -69,6 +69,8 @@
     // Contribution defaults to the limit; never exceed it.
     var requested = (i.contribution != null && i.contribution > 0) ? i.contribution : limit;
     var contribution = Math.min(requested, limit);
+    var cappedAtWages = payroll && contribution > income;
+    if (cappedAtWages) contribution = income;
     var cappedAtLimit = requested > limit;
 
     // Federal income-tax savings via marginal brackets (after standard deduction).
@@ -84,10 +86,8 @@
       var f = FED.fica;
       // Social Security 6.2% applies only on the contribution that sits below
       // the wage base; treat the contribution as the top slice of earnings.
-      var ssApplicable = Math.max(0, Math.min(contribution, f.socialSecurityWageBase - (income - contribution)));
-      ssApplicable = Math.max(0, Math.min(ssApplicable, contribution));
-      if (income <= f.socialSecurityWageBase) ssApplicable = contribution;
-      else if (income - contribution >= f.socialSecurityWageBase) ssApplicable = 0;
+      var ssApplicable = Math.min(income, f.socialSecurityWageBase) -
+                         Math.min(income - contribution, f.socialSecurityWageBase);
       ficaSavings = ssApplicable * f.socialSecurityRate + contribution * f.medicareRate;
     }
 
@@ -112,7 +112,7 @@
     }
 
     return {
-      limit: limit, contribution: contribution, cappedAtLimit: cappedAtLimit,
+      limit: limit, contribution: contribution, cappedAtLimit: cappedAtLimit, cappedAtWages: cappedAtWages,
       fedSavings: fedSavings, ficaSavings: ficaSavings, stateSavings: stateSavings,
       totalSavings: totalSavings, effRate: effRate, growth: growth,
       payroll: payroll, years: years,
@@ -151,7 +151,10 @@
 
     var note = document.getElementById('hsaNote');
     if (note) {
-      if (r.contribution <= 0) {
+      if (r.cappedAtWages) {
+        note.textContent = 'Payroll contributions are limited to your entered wages of ' +
+          U.formatUSD(r.contribution, false) + '. Your employer may allow less.';
+      } else if (r.contribution <= 0) {
         note.textContent = 'Enter your income and a contribution to see your tax savings.';
       } else if (r.cappedAtLimit) {
         note.textContent = 'Capped at the 2026 limit of ' + U.formatUSD(r.limit, false) +
