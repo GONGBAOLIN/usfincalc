@@ -26,5 +26,18 @@ with sync_playwright() as pw:
     assert p.locator("[id^=out]").first.inner_text() not in ["—", "$0", ""]
     print(f,p.locator('[id^=out]').all_text_contents()[:9],flush=True)
   print(w,count,errors,flush=True)
+ p.goto('http://local.test/heat-pump-calculator.html')
+ from playwright.sync_api import expect
+ expect(p.locator('#outAnnualSavings')).to_have_text('$90')
+ p.locator('#electricRate').fill('0.20')
+ expect(p.locator('#outPayback')).to_have_text('No payback')
+ expect(p.locator('#outAnnualSavings')).to_have_text('-$390')
+ p.locator('#fuelPrice').fill('0')
+ expect(p.locator('#outAnnualSavings')).to_have_text('Check inputs')
+ p.locator('#fuelType').select_option('electric')
+ expect(p.locator('#fuelPrice')).to_be_hidden()
+ expect(p.locator('#outAnnualSavings')).not_to_have_text('Check inputs')
+ p.locator('#fuelType').select_option('oil')
+ expect(p.locator('#fuelUnit')).to_have_text('$/gal')
  b.close()
  assert not errors, errors

@@ -3,7 +3,7 @@
   if (!window.USFC) return;
   var U = window.USFC;
 
-  var ids = ['fuelType','fuelPrice','annualHeating','annualCooling',
+  var ids = ['fuelType','fuelPrice','electricRate','gridFactor','oldSEER','annualHeating','annualCooling',
              'hspf','seer','installCost','existingEfficiency',
              'climateZone','federalCredit','stateRebate'];
   var el = {};
@@ -18,40 +18,27 @@
     '7': { heat: 1.6, cool: 0.4 }
   };
 
-  var CO2_PER_DOLLAR = {
-    'gas': 11.7,
-    'oil': 15.6,
-    'propane': 12.7,
-    'electric': 0
-  };
+  // EIA heat content per therm, gallon or kWh and pounds CO2 per unit.
+  var BTU = { gas: 100000, oil: 138500, propane: 91452, electric: 3412 };
+  var CO2 = { gas: 11.665, oil: 22.45, propane: 12.68, electric: 0 };
 
   function compute(i) {
     var netCost = Math.max(0, i.installCost - (i.federalCredit || 0) - i.stateRebate);
-
-    var heatPumpCOP = i.hspf / 3.412;
-    var existingEff = i.existingEfficiency / 100;
-
     var cf = CLIMATE_FACTORS[i.climateZone] || CLIMATE_FACTORS['4'];
-
-    var adjHeating = i.annualHeating * cf.heat;
-    var adjCooling = i.annualCooling * cf.cool;
-
-    var heatingSavingsFrac;
-    if (i.fuelType === 'electric') {
-      heatingSavingsFrac = 1 - (1 / heatPumpCOP);
-    } else {
-      heatingSavingsFrac = 1 - (existingEff / heatPumpCOP);
-    }
-    heatingSavingsFrac = Math.max(0, heatingSavingsFrac);
-
-    var existingSEER = 13;
-    var coolingSavingsFrac = Math.max(0, 1 - (existingSEER / i.seer));
-
-    var annualHeatingSavings = adjHeating * heatingSavingsFrac;
-    var annualCoolingSavings = adjCooling * coolingSavingsFrac;
+    var heating = i.annualHeating * cf.heat;
+    var cooling = i.annualCooling * cf.cool;
+    var electric = i.fuelType === 'electric';
+    var rate = i.electricRate;
+    var units = heating / (electric ? rate : i.fuelPrice);
+    var delivered = units * BTU[i.fuelType] * (electric ? 1 : i.existingEfficiency / 100);
+    var heatingKWh = delivered / (1000 * i.hspf);
+    var annualHeatingSavings = heating - heatingKWh * rate;
+    var annualCoolingSavings = cooling * (1 - i.oldSEER / i.seer);
     var annualSavings = annualHeatingSavings + annualCoolingSavings;
-
-    var paybackYears = annualSavings > 0 ? netCost / annualSavings : 99;
+    var paybackYears = annualSavings > 0 ? netCost / annualSavings : null;
+    var avoidedKWh = (electric ? units : 0) - heatingKWh + annualCoolingSavings / rate;
+    var co2Reduction = i.gridFactor == null ? null :
+      units * CO2[i.fuelType] + avoidedKWh * i.gridFactor;
 
     var cumulativeSavings = [];
     var costLine = [];
@@ -60,12 +47,9 @@
       costLine.push(netCost);
     }
 
-    var co2Factor = CO2_PER_DOLLAR[i.fuelType] || 0;
-    var co2Reduction = annualHeatingSavings * co2Factor;
-
     return {
       annualSavings: annualSavings,
-      paybackYears: Math.min(paybackYears, 99),
+      paybackYears: paybackYears,
       totalSavings15yr: annualSavings * 15,
       co2Reduction: co2Reduction,
       monthlyHeatingSavings: annualHeatingSavings / 12,
@@ -77,15 +61,19 @@
   }
 
   function readInputs() {
+    var grid = U.readField(el.gridFactor, { min: 0, required: !!el.gridFactor.value.trim() });
     return {
+      electricRate: U.readField(el.electricRate, { required: true, min: 0.001, fallback: 0.16 }).value,
+      oldSEER: U.readField(el.oldSEER, { required: true, min: 1, fallback: 13 }).value,
+      gridFactor: el.gridFactor.value.trim() ? grid.value : null,
       fuelType: el.fuelType.value,
-      fuelPrice: U.readField(el.fuelPrice, { min: 0.01, fallback: 1.20 }).value,
+      fuelPrice: U.readField(el.fuelPrice, { required: true, min: 0.01, fallback: 1.20 }).value,
       annualHeating: U.readField(el.annualHeating, { min: 0, fallback: 1800 }).value,
       annualCooling: U.readField(el.annualCooling, { min: 0, fallback: 600 }).value,
-      hspf: U.readField(el.hspf, { min: 5, max: 20, fallback: 10 }).value,
-      seer: U.readField(el.seer, { min: 8, max: 40, fallback: 20 }).value,
+      hspf: U.readField(el.hspf, { required: true, min: 5, max: 20, fallback: 10 }).value,
+      seer: U.readField(el.seer, { required: true, min: 8, max: 40, fallback: 20 }).value,
       installCost: U.readField(el.installCost, { min: 0, fallback: 12000 }).value,
-      existingEfficiency: U.readField(el.existingEfficiency, { min: 40, max: 100, fallback: 80 }).value,
+      existingEfficiency: U.readField(el.existingEfficiency, { required: true, min: 40, max: 100, fallback: 80 }).value,
       climateZone: el.climateZone.value,
       federalCredit: U.readField(el.federalCredit, { min: 0, max: 2000, fallback: 0 }).value,
       stateRebate: U.readField(el.stateRebate, { min: 0, fallback: 0 }).value
@@ -94,15 +82,15 @@
 
   function render(r) {
     U.setText('outAnnualSavings', U.formatUSD(r.annualSavings, false));
-    U.setText('outPayback', r.paybackYears < 99 ? r.paybackYears.toFixed(1) + ' years' : 'N/A');
+    U.setText('outPayback', r.paybackYears !== null ? r.paybackYears.toFixed(1) + ' years' : 'No payback');
     U.setText('outSavings15', U.formatUSD(r.totalSavings15yr, false));
-    U.setText('outCO2', U.formatNumber(Math.round(r.co2Reduction)) + ' lbs/yr');
+    U.setText('outCO2', r.co2Reduction === null ? 'Enter grid factor' : U.formatNumber(Math.round(r.co2Reduction)) + ' lbs/yr');
     U.setText('outMonthlyHeating', U.formatUSD(r.monthlyHeatingSavings, true));
     U.setText('outMonthlyCooling', U.formatUSD(r.monthlyCoolingSavings, true));
     U.setText('outNetCost', U.formatUSD(r.netCost, false));
 
     U.announce('Estimated annual savings ' + U.formatUSD(r.annualSavings, false) +
-               ', payback in ' + (r.paybackYears < 99 ? r.paybackYears.toFixed(1) + ' years' : 'over 15 years') + '.');
+               ', payback: ' + (r.paybackYears !== null ? r.paybackYears.toFixed(1) + ' years' : 'none') + '.');
 
     drawChart(r);
   }
@@ -129,13 +117,37 @@
     });
   }
 
-  function recalc() { render(compute(readInputs())); }
+  function recalc() {
+    var input = readInputs();
+    var invalid = ids.some(function (id) {
+      if (input.fuelType === 'electric' && (id === 'fuelPrice' || id === 'existingEfficiency')) return false;
+      return el[id].getAttribute('aria-invalid') === 'true';
+    });
+    if (invalid) {
+      document.querySelectorAll('#heatPumpForm [id^="out"]').forEach(function (node) {
+        node.textContent = '—';
+      });
+      U.setText('outAnnualSavings', 'Check inputs');
+      U.setText('heatPumpChart', '');
+      U.announce('Check the highlighted inputs.');
+      return;
+    }
+    render(compute(input));
+  }
 
   function init() {
     var ok = true;
     ids.forEach(function (id) { el[id] = document.getElementById(id); if (!el[id]) ok = false; });
     if (!ok) return;
 
+    function setUnits() {
+      var electric = el.fuelType.value === 'electric';
+      el.fuelPrice.closest('.field').hidden = electric;
+      el.existingEfficiency.closest('.field').hidden = electric;
+      U.setText('fuelUnit', el.fuelType.value === 'gas' ? '$/therm' : '$/gal');
+    }
+    setUnits();
+    el.fuelType.addEventListener('change', setUnits);
     var debounced = U.debounce(recalc, 120);
     ids.forEach(function (id) {
       var node = el[id];

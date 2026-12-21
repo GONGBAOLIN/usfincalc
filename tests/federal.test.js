@@ -63,3 +63,7 @@ test('joint Medicare liability begins above $250,000, independent of withholding
   assert.equal(pay({salary:251000, filingStatus:'married'}).medicare,3648.5);
   assert.equal(pay({salary:251000, filingStatus:'single'}).medicare,4098.5);
 });
+test('North Carolina 2026 simplified rate on modeled taxable wages', () => {
+  assert.equal(pay({salary:100000,state:'NC'}).state,3990);
+  assert.equal(pay({salary:100000,state:'NC',k401:10}).state,3591);
+});

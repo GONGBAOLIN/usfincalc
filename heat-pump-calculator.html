@@ -112,7 +112,7 @@
           "name": "Do heat pumps work in cold climates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Modern cold-climate heat pumps (ccASHP) operate efficiently down to -15°F. In IECC Climate Zones 5–7, they may need supplemental heat on the coldest days, but still deliver 50%+ savings over the full heating season."
+            "text": "Check the equipment capacity at your local winter design temperature. Backup heat can increase costs and is excluded here."
           }
         },
         {
@@ -120,7 +120,7 @@
           "name": "What is HSPF and why does it matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "HSPF (Heating Seasonal Performance Factor) measures heating efficiency over a full season. Higher HSPF means more heat per unit of electricity. HSPF 10 is efficient; HSPF 13+ is top-tier. Dividing HSPF by 3.412 gives the seasonal COP."
+            "text": "HSPF measures seasonal heating output in Btu per watt-hour. Use comparable rating methods when comparing equipment."
           }
         },
         {
@@ -128,7 +128,7 @@
           "name": "Is a heat pump cheaper to run than gas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In most cases yes, because a heat pump delivers 2.5 to 4 units of heat per unit of electricity consumed. Even if electricity costs more per BTU than gas, the efficiency multiplier makes heat pumps cheaper to operate in most climates."
+            "text": "Compare the cost per delivered Btu. In the example above, gas heating costs less, even though the heat pump cuts cooling costs."
           }
         }
       ]
@@ -281,12 +281,27 @@
             </select>
           </div>
           <div class="field">
-            <label for="fuelPrice">Fuel price (reference only)</label>
+            <label for="fuelPrice">Fuel price</label>
             <div class="input-wrap input-wrap--suffix">
               <input class="input" id="fuelPrice" type="text" inputmode="decimal" value="1.20">
-              <span class="input-wrap__affix">$/therm</span>
+              <span id="fuelUnit" class="input-wrap__affix">$/therm</span>
             </div>
-            <span class="field__hint">Gas: $/therm. Oil: $/gal. Propane: $/gal. Electric: $/kWh.</span>
+            <span class="field__hint">Enter the price for the selected fuel, excluding fixed charges. Update it whenever you switch fuels.</span>
+          </div>
+          <div class="field">
+            <label for="electricRate">Electricity price ($/kWh)</label>
+            <input class="input" id="electricRate" type="text" inputmode="decimal" value="0.16">
+            <span class="field__hint">Use the variable rate from your bill. All prices shown are examples.</span>
+          </div>
+          <div class="field">
+            <label for="oldSEER">Existing AC SEER</label>
+            <input class="input" id="oldSEER" type="text" inputmode="decimal" value="13">
+            <span class="field__hint">Use comparable seasonal ratings for both systems. Set cooling spend to zero if you have no AC.</span>
+          </div>
+          <div class="field">
+            <label for="gridFactor">Grid CO₂ (lb/kWh, optional)</label>
+            <input class="input" id="gridFactor" type="text" inputmode="decimal" value="">
+            <span class="field__hint">Use your utility’s emissions rate in pounds per kWh. Divide pounds per MWh by 1,000.</span>
           </div>
           <div class="field">
             <label for="annualHeating">Annual heating cost</label>
@@ -328,12 +343,13 @@
             <span class="field__hint">Older furnaces: 60–80%. New condensing: 90–98%. Electric resistance: use 100%.</span>
           </div>
           <div class="field">
-            <label for="climateZone">IECC Climate Zone</label>
+            <label for="climateZone">Optional climate scenario</label>
             <select class="input" id="climateZone">
+              <option value="actual" selected>Use bills as entered (recommended)</option>
               <option value="1">Zone 1 — Hot-humid (Miami, Honolulu)</option>
               <option value="2">Zone 2 — Hot (Houston, Phoenix)</option>
               <option value="3">Zone 3 — Warm (Atlanta, LA)</option>
-              <option value="4" selected>Zone 4 — Mixed (DC, Seattle)</option>
+              <option value="4">Zone 4 — Mixed (DC, Seattle)</option>
               <option value="5">Zone 5 — Cool (Chicago, Denver)</option>
               <option value="6">Zone 6 — Cold (Minneapolis, Burlington)</option>
               <option value="7">Zone 7 — Very cold (Duluth, Fairbanks)</option>
@@ -369,7 +385,7 @@
             <div class="breakdown__row"><dt>Monthly cooling savings</dt><dd id="outMonthlyCooling">$0</dd></div>
             <div class="breakdown__row"><dt>Net installation cost</dt><dd id="outNetCost">$0</dd></div>
           </dl>
-          <p class="estimate-note">Estimate based on average climate zone loads. Actual savings depend on insulation, home size, and local utility rates.</p>
+          <p class="estimate-note">Negative savings mean higher bills. Negative CO₂ reduction means higher emissions. The 15-year figure excludes installation cost, financing and maintenance.</p>
         </div>
       </div>
     </form>
@@ -384,25 +400,26 @@
 
     <section class="container prose">
       <h2>How heat pump savings work</h2>
-      <p>A heat pump moves heat rather than generating it, delivering 2.5 to 4 units of heating energy for every unit of electricity consumed. This efficiency multiplier is why heat pumps cost less to operate than even high-efficiency gas furnaces in most climates.</p>
+      <p>Divide annual heating spend by fuel price to estimate units consumed. Multiply by <a href="https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php">EIA heat content</a> and furnace efficiency to estimate delivered Btu. Divide by HSPF and 1,000 to get heat pump kWh. Electric resistance uses the electricity rate and 100% efficiency.</p>
 
       <h3>Key factors</h3>
       <dl class="breakdown">
         <div class="breakdown__row"><dt>HSPF / COP</dt><dd>Higher HSPF = more efficient heating. COP = HSPF / 3.412.</dd></div>
         <div class="breakdown__row"><dt>SEER</dt><dd>Higher SEER = more efficient cooling. Replaces your AC and furnace in one unit.</dd></div>
-        <div class="breakdown__row"><dt>Climate zone</dt><dd>Warmer zones get more cooling benefit; colder zones get more heating benefit.</dd></div>
-        <div class="breakdown__row"><dt>Existing system</dt><dd>Replacing an old 60% AFUE furnace saves far more than replacing a 95% condensing unit.</dd></div>
+        <div class="breakdown__row"><dt>Climate scenarios</dt><dd>Actual bills already reflect weather. Optional zones 1–7 apply illustrative heating multipliers of 0.4 to 1.6 in 0.2 steps and cooling multipliers in reverse. These are sensitivity tests, not forecasts.</dd></div>
+        <div class="breakdown__row"><dt>Cooling</dt><dd>Estimated new cost equals existing cooling spend times old SEER divided by new SEER at the same electricity price.</dd></div>
         <div class="breakdown__row"><dt>Federal credit</dt><dd>Section 25C does not cover heat pumps placed in service after December 31, 2025.</dd></div>
       </dl>
 
       <h3>Cold-climate performance</h3>
-      <p>Modern cold-climate air-source heat pumps (ccASHP) rated for Zone 5–7 maintain heating capacity down to −15°F. In extremely cold snaps, a backup electric resistance strip or existing gas furnace supplements the heat pump. Even with supplemental heat, annual savings typically exceed 40% in Zones 5–6.</p>
+      <p>Ask your installer for a heat loss calculation and a separate estimate of backup heating hours. Compare the combined electricity cost with your current winter bills.</p>
     </section>
 
     <section class="container prose">
       <h2>Worked example without a federal credit</h2>
       <p>For a $12,000 installation, $1,200 in annual savings implies ten years to recover the cost. A confirmed $1,800 local rebate cuts that to 8.5 years. At $600 annual savings the same rebated project takes 17 years.</p>
-      <p>This efficiency comparison does not convert gas prices to electricity costs. The fuel price field does not change savings. Check projected electricity use against your local tariff before relying on payback.</p>
+      <p>At $1.20 per therm, $1,800 buys 1,500 therms. An 80% furnace delivers 120 million Btu. At HSPF 10 the replacement uses 12,000 kWh. At $0.16/kWh that costs $1,920, a $120 increase. Cooling falls from $600 to $390 at SEER 13 versus 20, leaving just $90 annual savings. That cannot recover $12,000 in 15 years.</p>
+      <p>Operational CO₂ reduction combines avoided <a href="https://www.eia.gov/environment/emissions/co2_vol_mass.php">EIA combustion emissions</a> with the change in electricity use times your grid factor. It excludes refrigerant leakage, equipment production and backup heat.</p>
 
       <h2>Common mistakes to avoid</h2>
       <p>Heat-pump savings estimates go astray in a few common ways.</p>
@@ -416,11 +433,11 @@
 
       <h3>Key terms explained</h3>
       <dl class="breakdown">
-        <div class="breakdown__row"><dt>HSPF (Heating Seasonal Performance Factor)</dt><dd>A heat pump's seasonal heating efficiency. Higher is cheaper to run; the federal minimum is 8.8 and efficient models reach 10–14.</dd></div>
+        <div class="breakdown__row"><dt>HSPF (Heating Seasonal Performance Factor)</dt><dd>Seasonal heating output in Btu per watt-hour.</dd></div>
         <div class="breakdown__row"><dt>SEER (Seasonal Energy Efficiency Ratio)</dt><dd>The cooling-mode counterpart to HSPF. Higher SEER means more efficient air conditioning.</dd></div>
         <div class="breakdown__row"><dt>COP (Coefficient of Performance)</dt><dd>The ratio of heat delivered to electricity consumed. A COP of 3 means three units of heat per unit of electricity — the source of a heat pump's savings.</dd></div>
         <div class="breakdown__row"><dt>Section 25C credit</dt><dd>Section 25C does not cover heat pumps placed in service after December 31, 2025.</dd></div>
-        <div class="breakdown__row"><dt>Climate zone</dt><dd>The IECC classification of your region's heating and cooling demand, which determines how much energy a heat pump can save.</dd></div>
+        <div class="breakdown__row"><dt>Climate zone</dt><dd>Use the bills option for observed spending. The zone presets explore hypothetical changes in demand.</dd></div>
       </dl>
     </section>
 
@@ -428,9 +445,9 @@
       <h2>Frequently asked questions</h2>
       <details><summary>How much can a heat pump save per year?</summary><p>For a $12,000 installation, $1,200 in annual savings implies ten years to recover the cost. A confirmed $1,800 local rebate cuts that to 8.5 years. At $600 annual savings the same rebated project takes 17 years.</p></details>
       <details><summary>What is the federal heat pump tax credit?</summary><p>Section 25C does not cover heat pumps placed in service after December 31, 2025.</p></details>
-      <details><summary>Do heat pumps work in cold climates?</summary><p>Yes. Cold-climate models operate efficiently to −15°F and cover 90%+ of heating hours without backup in Zones 5–6. Zone 7 may need supplemental heat on the coldest days.</p></details>
-      <details><summary>What is HSPF and why does it matter?</summary><p>HSPF measures seasonal heating efficiency. Higher = cheaper to heat. Minimum federal standard is 8.8; efficient models range from 10 to 14.</p></details>
-      <details><summary>Is a heat pump cheaper to run than gas?</summary><p>Usually yes, because a COP of 3 means you get 3x the heating per dollar of electricity compared to burning gas at 100% efficiency. The crossover depends on local gas vs. electricity pricing.</p></details>
+      <details><summary>Do heat pumps work in cold climates?</summary><p>Check the equipment capacity at your local winter design temperature. Backup heat can increase costs and is excluded here.</p></details>
+      <details><summary>What is HSPF and why does it matter?</summary><p>HSPF measures seasonal heating output in Btu per watt-hour. Use comparable rating methods when comparing equipment.</p></details>
+      <details><summary>Is a heat pump cheaper to run than gas?</summary><p>Compare the cost per delivered Btu. In the example above, gas heating costs less, even though the heat pump cuts cooling costs.</p></details>
     </section>
 
     <section class="container">

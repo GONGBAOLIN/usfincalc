@@ -54,7 +54,7 @@ Object.assign(window.USFC_STATE, {
   NJ: { name: 'New Jersey', type: 'progressive', brackets: [ { upTo: 20000, rate: 0.014 }, { upTo: 35000, rate: 0.0175 }, { upTo: 40000, rate: 0.035 }, { upTo: 75000, rate: 0.05525 }, { upTo: 500000, rate: 0.0637 }, { upTo: 1000000, rate: 0.0897 }, { upTo: Infinity, rate: 0.1075 } ] },
   NM: { name: 'New Mexico', type: 'progressive', brackets: [ { upTo: 5500, rate: 0.015 }, { upTo: 16500, rate: 0.032 }, { upTo: 33500, rate: 0.043 }, { upTo: 66500, rate: 0.047 }, { upTo: 210000, rate: 0.049 }, { upTo: Infinity, rate: 0.059 } ] },
   NY: { name: 'New York', type: 'progressive', brackets: [ { upTo: 8500, rate: 0.04 }, { upTo: 11700, rate: 0.045 }, { upTo: 13900, rate: 0.0525 }, { upTo: 80650, rate: 0.055 }, { upTo: 215400, rate: 0.06 }, { upTo: 1077550, rate: 0.0685 }, { upTo: 5000000, rate: 0.0965 }, { upTo: 25000000, rate: 0.103 }, { upTo: Infinity, rate: 0.109 } ] },
-  NC: { name: 'North Carolina', type: 'flat', rate: 0.0425 },
+  NC: { name: 'North Carolina', type: 'flat', rate: 0.0399 },
   ND: { name: 'North Dakota', type: 'progressive', brackets: [ { upTo: 47150, rate: 0 }, { upTo: 238200, rate: 0.0195 }, { upTo: Infinity, rate: 0.025 } ] },
   OH: { name: 'Ohio', type: 'progressive', brackets: [ { upTo: 26050, rate: 0 }, { upTo: 100000, rate: 0.0275 }, { upTo: Infinity, rate: 0.035 } ] },
   OK: { name: 'Oklahoma', type: 'progressive', brackets: [ { upTo: 1000, rate: 0.0025 }, { upTo: 2500, rate: 0.0075 }, { upTo: 3750, rate: 0.0175 }, { upTo: 4900, rate: 0.0275 }, { upTo: 7200, rate: 0.0375 }, { upTo: Infinity, rate: 0.0475 } ] },

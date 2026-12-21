@@ -249,7 +249,7 @@
        xTicks: [{i, label}],    // optional x-axis tick labels
        title                    // accessible title
      }
-     Y axis is auto-scaled from 0 to the max across all series. */
+     Y axis is auto-scaled from the lower of zero or the minimum to the nonnegative max across all series. */
   function renderLineChart(container, opts) {
     if (!container) return;
     opts = opts || {};
@@ -261,12 +261,12 @@
     var plotW = W - padL - padR, plotH = H - padT - padB;
 
     var n = series[0].points.length;
-    var maxY = 0;
-    series.forEach(function (s) { s.points.forEach(function (v) { if (v > maxY) maxY = v; }); });
-    if (maxY <= 0) maxY = 1;
+    var maxY = 0, minY = 0;
+    series.forEach(function (s) { s.points.forEach(function (v) { if (v < minY) minY = v; if (v > maxY) maxY = v; }); });
+    if (maxY === minY) maxY = 1;
 
     var xAt = function (i) { return padL + (n <= 1 ? 0 : (i / (n - 1)) * plotW); };
-    var yAt = function (v) { return padT + plotH - (v / maxY) * plotH; };
+    var yAt = function (v) { return padT + plotH - ((v - minY) / (maxY - minY)) * plotH; };
 
     var yFormat = opts.yFormat || function (v) { return String(Math.round(v)); };
     var svgns = 'http://www.w3.org/2000/svg';
@@ -279,7 +279,7 @@
     var parts = [];
     // horizontal gridlines + y labels at 0, 50%, 100%
     [0, 0.5, 1].forEach(function (f) {
-      var v = maxY * f, y = yAt(v);
+      var v = minY + (maxY - minY) * f, y = yAt(v);
       parts.push(line(padL, y, W - padR, y, 'chart__grid'));
       parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) +
                  '" class="chart__ylabel" text-anchor="end">' + yFormat(v) + '</text>');

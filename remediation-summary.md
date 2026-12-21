@@ -13,6 +13,10 @@ Inspected the static HTML and JavaScript site first. Six specialists used separa
 
 ## Evidence and remaining work
 
-Run `node --test tests/*.test.js` from the repository root. All 14 tests passed across 11 calculators. Run `python3 tests/mobile.py` with Python Playwright and Chrome. All 86 local page-width checks passed. Browser startup checks do not validate every formula.
+Run `node --test tests/*.test.js` from the repository root. All 37 tests passed, including scenarios across all 21 calculators, guide examples and offline consent checks. Run `python3 tests/mobile.py` with Python Playwright and Chrome. All 86 local page-width checks passed. Browser startup checks do not validate every formula.
 
-Prioritize the heat pump cost and emissions model, state tax and payroll validation, remaining calculator scenarios and individual guide fact checks. Verify current Google guidance, consent behavior and publisher ownership before ad activation. Live indexing and redirect behavior require separate production checks. Deployment requires human approval.
+Prioritize the remaining state schedules, individual guide fact checks and broader edge cases. Verify current Google guidance, consent behavior and publisher ownership before ad activation. Live indexing and redirect behavior require separate production checks. Deployment requires human approval.
+
+## Second pass
+
+Replaced the heat pump spending proxy with a fuel-unit and electricity model, including negative savings and optional grid emissions. Verified payroll constants, capped HSA payroll contributions at wages and corrected the North Carolina rate. Fixed affordability near the PMI threshold, emergency savings with no deposits and Social Security month counting. Recalculated eight rows across two guides. The disabled ad loader now requires explicit consent. See the linked audits for sources, tests and remaining limitations.

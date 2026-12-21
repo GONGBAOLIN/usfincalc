@@ -21,3 +21,7 @@ Run `node --test tests/federal.test.js`. Nine tests passed in the isolated tax w
 Checked IRS guidance for [25D](https://www.irs.gov/credits-deductions/residential-clean-energy-credit), [25C](https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit) and [30D](https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after). New residential solar and storage installations completed after December 31, 2025 and heat pumps placed in service after that date receive zero in these scenarios. For EVs the acquisition cutoff was September 30, 2025. A qualifying earlier acquisition can have later delivery.
 
 Removed automatic 30%, $2,000 and $7,500 assumptions from forms and blank-input fallbacks. Historical inputs are user estimates, without eligibility, tax liability or carryforward calculations. Solar pairing alone no longer switches off an entered historical battery credit. Replaced credit-dependent tables with worked examples and updated metadata, FAQs and instructions.
+
+## State follow-up
+
+The [North Carolina Department of Revenue schedule](https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules) gives 3.99% for 2026, replacing 4.25%. Verified $3,990 on a modeled $100,000 base and $3,591 after a 10% deferral. These are simplified rate checks. State deductions, local taxes and filing differences are excluded. Indiana and Kentucky source retrieval was inconclusive. Their values were left unchanged and need review, along with the rest of the state table.
