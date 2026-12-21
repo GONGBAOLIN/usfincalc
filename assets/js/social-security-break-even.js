@@ -75,18 +75,22 @@
     // series for chart, sampled yearly
     var series = { ages: [], early: [], late: [] };
 
-    for (var m = 0; m <= endMonths; m++) {
+    // Sample the starting balance before any benefit month has elapsed.
+    series.ages.push(startAge);
+    series.early.push(0);
+    series.late.push(0);
+    for (var m = 0; m < endMonths; m++) {
       // apply COLA growth to the monthly amounts over time
       var grow = cola > 0 ? Math.pow(1 + monthlyCola, m) : 1;
       if (m >= earlyStartM) earlyCum += earlyMonthly * grow;
       if (m >= lateStartM) lateCum += lateMonthly * grow;
 
       if (breakEvenAgeMonths < 0 && m >= lateStartM && lateCum >= earlyCum && lateCum > 0) {
-        breakEvenAgeMonths = m;
+        breakEvenAgeMonths = m + 1;
       }
       // sample once per 12 months for the chart
-      if (m % 12 === 0) {
-        series.ages.push(startAge + m / 12);
+      if ((m + 1) % 12 === 0 || m + 1 === endMonths) {
+        series.ages.push(startAge + (m + 1) / 12);
         series.early.push(earlyCum);
         series.late.push(lateCum);
       }

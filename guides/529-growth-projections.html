@@ -222,21 +222,21 @@
       <p>A 529 balance grows from two sources. The first is the cash you put in — your starting balance plus every monthly contribution. The second is investment growth on the money already invested. Early on, your contributions dominate: in year one, almost all of the balance is money you deposited. But the longer the account runs, the more the second engine takes over. By the time a child reaches high school, a large share of a well-funded 529 is growth, not deposits. That crossover is the whole reason to start early — not because the monthly amount is bigger, but because each early dollar has more years to compound.</p>
 
       <h2>The formula behind the projection</h2>
-      <p>Our <a href="/529-college-savings-calculator">529 calculator</a> projects the balance with the standard future-value formulas. Your current balance grows as a lump sum, and your monthly contributions grow as an ordinary annuity. With a starting balance <em>P</em>, a monthly contribution <em>C</em>, a monthly return <em>i</em> (annual return divided by 12), and <em>n</em> months until college:</p>
-      <p class="formula" style="text-align:center;font-style:italic;margin:var(--space-4) 0;font-size:var(--fs-lg)">FV = P(1 + i)<sup>n</sup> + C · ((1 + i)<sup>n</sup> − 1) / i</p>
-      <p>The first term is the future value of what you've already saved. The second is the future value of the stream of contributions. You don't need to compute this by hand — the point is to see that time (the exponent <em>n</em>) sits in the most powerful position in the equation. Doubling your monthly contribution roughly doubles the second term, but adding years compounds it.</p>
+      <p>Our <a href="/529-college-savings-calculator">529 calculator</a> projects the balance with the standard future-value formulas. Your current balance grows as a lump sum, and your monthly contributions grow as an ordinary annuity. With a starting balance <em>P</em>, a monthly contribution <em>C</em>, a net annual return <em>r</em>, and <em>Y</em> years until college, the calculator compounds the opening balance annually. It compounds month-end deposits monthly using <em>i</em> = r / 12 and <em>n</em> = 12Y:</p>
+      <p class="formula" style="text-align:center;font-style:italic;margin:var(--space-4) 0;font-size:var(--fs-lg)">FV = P(1 + r)<sup>Y</sup> + C · ((1 + i)<sup>n</sup> − 1) / i</p>
+      <p>At zero return, use P + C × n to avoid dividing by zero. The first term in the displayed formula is the future value of what you've already saved. The second is the future value of the stream of contributions. You don't need to compute this by hand — the point is to see that time (the exponent <em>n</em>) sits in the most powerful position in the equation. Doubling your monthly contribution roughly doubles the second term, but adding years compounds it.</p>
 
       <h2>Worked projection: $300 a month</h2>
-      <p>Suppose you start with $10,000 already saved and add $300 a month, and your plan earns about 6% a year before fees. Here's roughly how the balance builds depending on how many years it has to grow:</p>
+      <p>Suppose you start with $10,000 already saved and add $300 a month, and assume a constant 6% annual return with fees set to zero. Amounts are rounded to the nearest dollar. Here's roughly how the balance builds depending on how many years it has to grow:</p>
       <table>
         <thead>
           <tr><th>Years invested</th><th>Total contributed</th><th>Projected balance</th><th>Growth portion</th></tr>
         </thead>
         <tbody>
-          <tr><td>5 years</td><td>$28,000</td><td>≈ $34,500</td><td>≈ $6,500</td></tr>
-          <tr><td>10 years</td><td>$46,000</td><td>≈ $67,000</td><td>≈ $21,000</td></tr>
-          <tr><td>15 years</td><td>$64,000</td><td>≈ $111,000</td><td>≈ $47,000</td></tr>
-          <tr><td>18 years</td><td>$74,800</td><td>≈ $145,000</td><td>≈ $70,000</td></tr>
+          <tr><td>5 years</td><td>$28,000</td><td>≈ $34,313</td><td>≈ $6,313</td></tr>
+          <tr><td>10 years</td><td>$46,000</td><td>≈ $67,072</td><td>≈ $21,072</td></tr>
+          <tr><td>15 years</td><td>$64,000</td><td>≈ $111,211</td><td>≈ $47,211</td></tr>
+          <tr><td>18 years</td><td>$74,800</td><td>≈ $144,749</td><td>≈ $69,949</td></tr>
         </tbody>
       </table>
       <p>Notice what happens to the last column. At five years, growth is a small slice. By eighteen years, growth nearly equals everything you contributed — the account roughly doubles your deposits. Same $300 a month; the only thing that changed is time. This is why a projection started when a child is a toddler looks so different from one started in middle school, even at identical contributions.</p>
@@ -245,7 +245,7 @@
 
       <h2>What each input does to the result</h2>
       <p><strong>Time horizon.</strong> The single most powerful lever, and the one you have least control over — it's set by your child's age. Every year earlier you start adds a compounding year to every dollar. If you can only change one thing, start sooner with a smaller amount rather than waiting to afford a bigger one.</p>
-      <p><strong>Monthly contribution.</strong> The lever you control directly. It scales the result almost linearly, so doubling the contribution roughly doubles the contribution-driven part of the balance. Automating it matters more than optimizing it — a steady $200 beats an ambitious $500 you skip half the time.</p>
+      <p><strong>Monthly contribution.</strong> The lever you control directly. It scales the result almost linearly, so doubling the contribution roughly doubles the contribution-driven part of the balance. Automating it matters more than optimizing it — twelve $200 deposits add $2,400 a year, while six $500 deposits add $3,000. Compare annual totals before choosing a schedule.</p>
       <p><strong>Expected return.</strong> 529 plans usually hold diversified stock and bond funds, often in age-based portfolios that shift toward bonds as college nears. A long-run assumption of 5–7% before inflation is common, but the return isn't guaranteed and the de-risking near college lowers it in the final years. Use a conservative figure for planning, and treat anything above it as a pleasant surprise rather than a plan.</p>
       <p><strong>Fees.</strong> The quiet lever that works against you. Every plan charges an expense ratio, and it compounds for the entire time you're invested — see the next section.</p>
 
