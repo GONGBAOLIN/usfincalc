@@ -18,11 +18,11 @@
     var recommendedMonths = Math.max(3, Math.min(12, baseMonths));
     var targetFund = i.monthlyExpenses * recommendedMonths;
     var gap = Math.max(0, targetFund - i.currentSavings);
-    var monthsToGoal = (gap > 0 && i.monthlySavings > 0) ? Math.ceil(gap / i.monthlySavings) : 0;
+    var monthsToGoal = gap === 0 ? 0 : (i.monthlySavings > 0 ? Math.ceil(gap / i.monthlySavings) : null);
 
     var points = [];
     var goalLine = [];
-    var months = Math.max(monthsToGoal, 12);
+    var months = Math.min(1200, Math.max(monthsToGoal, 12));
     for (var m = 0; m <= months; m++) {
       var saved = Math.min(i.currentSavings + i.monthlySavings * m, targetFund);
       points.push(saved);
@@ -55,7 +55,7 @@
     U.setText('outMonths', r.recommendedMonths + ' months');
     U.setText('outTarget', U.formatUSD(r.targetFund, false));
     U.setText('outGap', U.formatUSD(r.gap, false));
-    U.setText('outTimeToGoal', r.monthsToGoal > 0 ? r.monthsToGoal + ' months' : 'Fully funded');
+    U.setText('outTimeToGoal', r.monthsToGoal === null ? 'No monthly savings' : r.monthsToGoal > 0 ? r.monthsToGoal + ' months' : 'Fully funded');
     U.setText('outFunded', r.funded + '%');
     U.announce('Target emergency fund is ' + U.formatUSD(r.targetFund, false) + ', gap is ' + U.formatUSD(r.gap, false));
     drawChart(r);

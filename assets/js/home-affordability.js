@@ -93,8 +93,8 @@
     var downPct = price > 0 ? down / price : 1;
     var pmiApplies = downPct < 0.20;
     if (!pmiApplies) {
-      // Re-solve without PMI.
-      price = solve(false);
+      // Without PMI the price cannot exceed five times cash down.
+      price = Math.min(solve(false), 5 * down);
       downPct = price > 0 ? down / price : 1;
     }
 
@@ -102,6 +102,14 @@
     // (Avoids a spurious tiny price from the down-payment term when maxPiti<=0.)
     if (maxPiti <= 0) { price = 0; downPct = 1; pmiApplies = false; }
 
+    // Unused cash cannot offset recurring expenses through negative principal.
+    if (price < down) {
+      var available = maxPiti - insMonthly - hoaMonthly;
+      price = taxPct > 0 ? Math.max(0, Math.min(price, available * 12 / taxPct)) : price;
+      if (available < 0) price = 0;
+      down = price;
+      downPct = 1;
+    }
     var loan = Math.max(0, price - down);
     var pi = loan * mf;
     var taxMonthly = price * taxPct / 12;
