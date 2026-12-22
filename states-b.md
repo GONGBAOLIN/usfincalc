@@ -4,7 +4,7 @@ The paycheck estimator applies annual marginal rates to wages after modeled defe
 
 ## Changed schedules and official evidence
 
-- [Kentucky](https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf) specifies 3.5% on taxable income. The calculator omits the $3,360 deduction.
+- [Kentucky](https://revenue.ky.gov/Forms/42A804%20%28K-4%29%20%282026%29.pdf) specifies 3.5% on taxable income. The calculator omits the $3,360 deduction.
 - [Maine](https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf) revised single brackets at $27,400 and $64,850 plus a two-point surcharge above $1 million.
 - [Maryland](https://www.marylandcomptroller.gov/content/dam/mdcomp/md/state-payroll/memos/2026/2026-maryland-state-and-local-withholding-information.pdf) adds 6.25% above $500,000 and 6.5% above $1 million. County taxes remain excluded.
 - [Massachusetts](https://www.mass.gov/info-details/tax-rates) adds four points above $1,107,750 to the 5% wage rate.
@@ -19,3 +19,5 @@ The paycheck estimator applies annual marginal rates to wages after modeled defe
 ## Coverage and remaining checks
 
 Run `node --test tests/states-b.test.js`. All 15 state tests passed locally. They check changes in annual tax on $100 increments around breakpoints. Louisiana, Michigan, Nevada and New Hampshire have regression checks of existing behavior only. Independent confirmation of those four and full New Jersey and New Mexico schedules remains open. All six entries are unchanged.
+
+USDA National Finance Center cross-checks provide payroll context. Michigan bulletin NFC-26-1781704387 corroborates 4.25%. Louisiana bulletin NFC-26-1767639939 uses 3.09% for withholding. New Jersey's 2021 withholding bulletin uses a different top rate and New Mexico's 2026 bulletin offsets thresholds for deductions. These payroll rules were not substituted for annual rates. Some government hosts blocked direct curl checks, so link availability from the deployment environment remains untested.
