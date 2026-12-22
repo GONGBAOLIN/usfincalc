@@ -66,10 +66,10 @@ Object.assign(window.USFC_STATE, {
   TN: { name: 'Tennessee', type: 'none' },
   TX: { name: 'Texas', type: 'none' },
   UT: { name: 'Utah', type: 'flat', rate: 0.0455 },
-  VT: { name: 'Vermont', type: 'progressive', brackets: [ { upTo: 45400, rate: 0.0335 }, { upTo: 110050, rate: 0.066 }, { upTo: 229550, rate: 0.076 }, { upTo: Infinity, rate: 0.0875 } ] },
+  VT: { name: 'Vermont', type: 'progressive', brackets: [ { upTo: 50750, rate: 0.0335 }, { upTo: 122850, rate: 0.066 }, { upTo: 256300, rate: 0.076 }, { upTo: Infinity, rate: 0.0875 } ] },
   VA: { name: 'Virginia', type: 'progressive', brackets: [ { upTo: 3000, rate: 0.02 }, { upTo: 5000, rate: 0.03 }, { upTo: 17000, rate: 0.05 }, { upTo: Infinity, rate: 0.0575 } ] },
   WA: { name: 'Washington', type: 'none' },
-  WV: { name: 'West Virginia', type: 'progressive', brackets: [ { upTo: 10000, rate: 0.0222 }, { upTo: 25000, rate: 0.0296 }, { upTo: 40000, rate: 0.0333 }, { upTo: 60000, rate: 0.0444 }, { upTo: Infinity, rate: 0.0482 } ] },
-  WI: { name: 'Wisconsin', type: 'progressive', brackets: [ { upTo: 14680, rate: 0.035 }, { upTo: 29370, rate: 0.044 }, { upTo: 323290, rate: 0.053 }, { upTo: Infinity, rate: 0.0765 } ] },
+  WV: { name: 'West Virginia', type: 'progressive', brackets: [ { upTo: 10000, rate: 0.0211 }, { upTo: 25000, rate: 0.0281 }, { upTo: 40000, rate: 0.0316 }, { upTo: 60000, rate: 0.0422 }, { upTo: Infinity, rate: 0.0458 } ] },
+  WI: { name: 'Wisconsin', type: 'progressive', brackets: [ { upTo: 15110, rate: 0.035 }, { upTo: 51950, rate: 0.044 }, { upTo: 332720, rate: 0.053 }, { upTo: Infinity, rate: 0.0765 } ] },
   WY: { name: 'Wyoming', type: 'none' }
 });
