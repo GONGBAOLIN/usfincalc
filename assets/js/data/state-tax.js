@@ -21,18 +21,32 @@ window.USFC_STATE = {
   AL: { name: 'Alabama', type: 'progressive', brackets: [ { upTo: 500, rate: 0.02 }, { upTo: 3000, rate: 0.04 }, { upTo: Infinity, rate: 0.05 } ] },
   AK: { name: 'Alaska', type: 'none' },
   AZ: { name: 'Arizona', type: 'flat', rate: 0.025 },
-  AR: { name: 'Arkansas', type: 'progressive', brackets: [ { upTo: 4400, rate: 0.02 }, { upTo: 8800, rate: 0.03 }, { upTo: Infinity, rate: 0.039 } ] },
-  CA: { name: 'California', type: 'progressive', brackets: [ { upTo: 10412, rate: 0.01 }, { upTo: 24684, rate: 0.02 }, { upTo: 38959, rate: 0.04 }, { upTo: 54081, rate: 0.06 }, { upTo: 68350, rate: 0.08 }, { upTo: 349137, rate: 0.093 }, { upTo: 418961, rate: 0.103 }, { upTo: 698271, rate: 0.113 }, { upTo: Infinity, rate: 0.123 } ] },
+  // Arkansas AR1000ES uses a transition table above $94,700.
+  AR: { tax: function (income) {
+    if (income >= 100000) return 3618 + (income - 100000) * 0.037;
+    if (income >= 97601) return 3533 + (income - 97601) * 0.037;
+    if (income >= 94701) {
+      var amounts = [3136,3150,3163,3177,3191,3204,3218,3232,3245,3259,3273,3287,3300,3314,3328,
+                     3341,3355,3369,3382,3396,3410,3424,3437,3451,3465,3478,3492,3506,3519];
+      return amounts[Math.floor((income - 94701) / 100)];
+    }
+    if (income >= 30000) return 741 + (income - 30000) * 0.037;
+    if (income >= 26400) return 608 + (income - 26400) * 0.037;
+    if (income >= 16000) return 255 + (income - 16000) * 0.034;
+    if (income >= 11200) return 111 + (income - 11200) * 0.03;
+    return Math.max(0, income - 5600) * 0.02;
+  }, name: 'Arkansas', type: 'progressive', brackets: [ { upTo: 5600, rate: 0 }, { upTo: 11200, rate: 0.02 }, { upTo: 16000, rate: 0.03 }, { upTo: 26400, rate: 0.034 }, { upTo: Infinity, rate: 0.037 } ] },
+  CA: { name: 'California', type: 'progressive', brackets: [ { upTo: 11456, rate: 0.01 }, { upTo: 27157, rate: 0.02 }, { upTo: 42861, rate: 0.04 }, { upTo: 59498, rate: 0.06 }, { upTo: 75197, rate: 0.08 }, { upTo: 384109, rate: 0.093 }, { upTo: 460927, rate: 0.103 }, { upTo: 768213, rate: 0.113 }, { upTo: Infinity, rate: 0.123 } ] },
   CO: { name: 'Colorado', type: 'flat', rate: 0.044 },
   CT: { name: 'Connecticut', type: 'progressive', brackets: [ { upTo: 10000, rate: 0.02 }, { upTo: 50000, rate: 0.045 }, { upTo: 100000, rate: 0.055 }, { upTo: 200000, rate: 0.06 }, { upTo: 250000, rate: 0.065 }, { upTo: 500000, rate: 0.069 }, { upTo: Infinity, rate: 0.0699 } ] },
   DE: { name: 'Delaware', type: 'progressive', brackets: [ { upTo: 2000, rate: 0 }, { upTo: 5000, rate: 0.022 }, { upTo: 10000, rate: 0.039 }, { upTo: 20000, rate: 0.048 }, { upTo: 25000, rate: 0.052 }, { upTo: 60000, rate: 0.0555 }, { upTo: Infinity, rate: 0.066 } ] },
   DC: { name: 'District of Columbia', type: 'progressive', brackets: [ { upTo: 10000, rate: 0.04 }, { upTo: 40000, rate: 0.06 }, { upTo: 60000, rate: 0.065 }, { upTo: 250000, rate: 0.085 }, { upTo: 500000, rate: 0.0925 }, { upTo: 1000000, rate: 0.0975 }, { upTo: Infinity, rate: 0.1075 } ] },
   FL: { name: 'Florida', type: 'none' },
-  GA: { name: 'Georgia', type: 'flat', rate: 0.0539 },
-  HI: { name: 'Hawaii', type: 'progressive', brackets: [ { upTo: 2400, rate: 0.014 }, { upTo: 4800, rate: 0.032 }, { upTo: 9600, rate: 0.055 }, { upTo: 14400, rate: 0.064 }, { upTo: 19200, rate: 0.068 }, { upTo: 24000, rate: 0.072 }, { upTo: 36000, rate: 0.076 }, { upTo: 48000, rate: 0.079 }, { upTo: 150000, rate: 0.0825 }, { upTo: 175000, rate: 0.09 }, { upTo: 200000, rate: 0.10 }, { upTo: Infinity, rate: 0.11 } ] },
-  ID: { name: 'Idaho', type: 'flat', rate: 0.05695 },
+  GA: { name: 'Georgia', type: 'flat', rate: 0.0499 },
+  HI: { name: 'Hawaii', type: 'progressive', brackets: [ { upTo: 9600, rate: 0.014 }, { upTo: 14400, rate: 0.032 }, { upTo: 19200, rate: 0.055 }, { upTo: 24000, rate: 0.064 }, { upTo: 36000, rate: 0.068 }, { upTo: 48000, rate: 0.072 }, { upTo: 125000, rate: 0.076 }, { upTo: 175000, rate: 0.079 }, { upTo: 225000, rate: 0.0825 }, { upTo: 275000, rate: 0.09 }, { upTo: 325000, rate: 0.1 }, { upTo: Infinity, rate: 0.11 } ] },
+  ID: { name: 'Idaho', type: 'flat', rate: 0.053 },
   IL: { name: 'Illinois', type: 'flat', rate: 0.0495 },
-  IN: { name: 'Indiana', type: 'flat', rate: 0.03 },
+  IN: { name: 'Indiana', type: 'flat', rate: 0.0295 },
   IA: { name: 'Iowa', type: 'flat', rate: 0.038 },
   KS: { name: 'Kansas', type: 'progressive', brackets: [ { upTo: 23000, rate: 0.052 }, { upTo: Infinity, rate: 0.0558 } ] },
   KY: { name: 'Kentucky', type: 'flat', rate: 0.04 },

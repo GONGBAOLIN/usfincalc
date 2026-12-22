@@ -46,6 +46,7 @@
   function stateTax(taxable, code) {
     var s = STATES[code];
     if (!s || s.type === 'none') return 0;
+    if (s.tax) return s.tax(taxable);
     if (s.type === 'flat') return Math.max(0, taxable) * s.rate;
     return taxFromBrackets(taxable, s.brackets);
   }
