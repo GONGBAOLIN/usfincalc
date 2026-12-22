@@ -9,3 +9,11 @@ In Chrome using Python Playwright with local files mapped to HTTP requests and e
 Before release, repeat checks with integrated content. After authorized deployment, check redirects and 404 status at the host, inspect Search Console coverage and test mobile layout with live ads. This review did not measure field performance or physical touch interaction.
 
 Integrated Chrome testing exposed a missing initActiveLink function that interrupted shared script startup. Restored the implementation from the parent of 70c2414. Running python3 tests/mobile.py with Playwright and local Chrome then passed 43 pages at both widths with no uncaught page errors or document overflow. The test also checks that four energy results initialize at 320 pixels. External requests are blocked.
+
+## Public production check on December 22, 2026
+
+Public GETs to https://usfincalc.com returned 200 for all 43 sitemap URLs. Live and local sitemap URL sets matched. All 43 HTML canonicals matched their requested URL and none had a noindex meta tag. robots.txt, sitemap.xml and ads.txt returned 200. The clusters.html alias returned 308 to /clusters, and an intentionally absent page returned 404. This verifies observed host behavior only. Search Console indexing and Googlebot rendering remain unverified.
+
+**Release blocker.** In a fresh Chrome session at 390 pixels with third-party requests blocked, all 21 public calculator routes raised `initActiveLink is not defined` and retained initial placeholders. Public assets/js/core.js calls the missing function. Public solar HTML also still defaults to 30% and advertises the obsolete 2032 cutoff. HTTP success alone missed this failure. The local branch restores the function and corrects the credit. After an approved release repeat the public browser checks and verify the served asset versions before requesting review.
+
+Updated sitemap modification dates for the 12 newly edited guides and both wage tools, and synchronized the guides’ JSON-LD modification dates. Local mobile tests now check calculator exports on every calculator page at both widths.

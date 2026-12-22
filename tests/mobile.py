@@ -22,6 +22,8 @@ with sync_playwright() as pw:
    p.goto('http://local.test/'+str(f))
    count+=1
    if p.evaluate('document.documentElement.scrollWidth>innerWidth'):errors.append((str(f),w))
+   if f.name.endswith('-calculator.html'):
+    assert p.evaluate("!!window.USFC && Object.keys(window).some(k => k.startsWith('USFC_') && typeof window[k]?.compute === 'function')"), f
    if w==320 and f.stem.split('-calculator')[0] in ['solar','home-battery','heat-pump','ev-vs-gas']:
     assert p.locator("[id^=out]").first.inner_text() not in ["—", "$0", ""]
     print(f,p.locator('[id^=out]').all_text_contents()[:9],flush=True)
@@ -39,5 +41,11 @@ with sync_playwright() as pw:
  expect(p.locator('#outAnnualSavings')).not_to_have_text('Check inputs')
  p.locator('#fuelType').select_option('oil')
  expect(p.locator('#fuelUnit')).to_have_text('$/gal')
+ for slug,field in [('paycheck','state'),('rsu-tax','rsuState')]:
+  p.goto('http://local.test/'+slug+'-calculator.html')
+  for code,warning in [('ID','Idaho'),('VT','Vermont'),('TX','')]:
+   p.select_option('#'+field,code)
+   if warning: expect(p.locator('#stateLimit')).to_contain_text(warning)
+   else: expect(p.locator('#stateLimit')).to_be_empty()
  b.close()
  assert not errors, errors

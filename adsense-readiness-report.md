@@ -21,3 +21,9 @@ Hold review. The credential and self-review cleanup, mobile checks and calculato
 ## Consent follow-up
 
 The ad loader remains disabled. It requires a saved grant and listens for changes across tabs. Cookie settings immediately restores denied signals and reopens the banner. If the ad script had loaded, withdrawal would reload the page to stop third-party execution. The banner and privacy page now describe refusal consistently. Three offline tests passed with node --test tests/consent.test.js, including a simulated loader in a fake DOM. No external script was fetched. Verify cross-tab behavior, storage restrictions, third-party cookies and actual network requests separately before activation.
+
+## Production decision on December 22, 2026
+
+**Hold.** The [public browser audit](technical-seo-report.md) found startup failures on all 21 live calculators. The [official Google policy review](google-policy-check.md) supersedes the earlier Google Help access limitation. The live ads.txt publisher number matches the public HTML account tags. The site's own ads.js still sets ENABLED to false. These observations do not establish account ownership, dashboard status or behavior with external scripts enabled.
+
+Google's [AdSense program policies](https://support.google.com/adsense/answer/48182) and [site readiness criteria](https://support.google.com/adsense/answer/7299563) support a practical review sequence. Restore functional results on production after approval, reproduce the worked examples, verify navigation and keep controls distinct from future ad placements. Do not infer approval from traffic, page count or test coverage.

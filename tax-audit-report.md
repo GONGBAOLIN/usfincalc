@@ -25,3 +25,14 @@ Removed automatic 30%, $2,000 and $7,500 assumptions from forms and blank-input 
 ## State follow-up
 
 The [North Carolina Department of Revenue schedule](https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules) gives 3.99% for 2026, replacing 4.25%. Verified $3,990 on a modeled $100,000 base and $3,591 after a 10% deferral. These are simplified rate checks. State deductions, local taxes and filing differences are excluded. Indiana and Kentucky source retrieval was inconclusive. Their values were left unchanged and need review, along with the rest of the state table.
+
+## December 22, 2026 state review
+
+This supersedes the earlier state coverage limitations for rate checks. The four inventories cover all 50 states and DC.
+
+- [AL through KS and DC](states-a.md)
+- [KY through ND excluding NC](states-b.md)
+- [NC and remaining states except VA, VT, WI and WV](states-c.md)
+- [VA, VT, WI and WV](states-d.md)
+
+The [Idaho statute](https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch30/sect63-3024/) sets 5.3% above an indexed threshold. The 2026 annual threshold was not established. No unadjusted or payroll threshold was inserted. Vermont IN-114 remains preliminary. Both calculators now display state-specific cautions. The model approximates taxable wages using single schedules even for joint filers. A verified marginal rate does not establish a personalized paycheck or final tax liability.

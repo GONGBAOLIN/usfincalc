@@ -34,3 +34,7 @@ Twelve cases in `tests/planning.test.js` passed. The full local run with `node -
 Use [EIA heat content](https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php) and [EIA combustion coefficients](https://www.eia.gov/environment/emissions/co2_vol_mass.php). Gas uses 100,000 Btu and 11.665 lb CO₂ per therm. Oil uses 138,500 Btu and 22.45 lb per gallon. Propane uses 91,452 Btu and 12.68 lb per gallon. Resistance heating uses 3,412 Btu per kWh. Annual bills now drive the default demand. Zone adjustments are optional hypothetical scenarios.
 
 The model converts delivered heat to kWh using HSPF. It subtracts purchased electricity and includes cooling changes in both savings and emissions. Grid intensity is optional and no emissions number appears without it. Backup heating, fixed charges and equipment life are excluded. The shared chart now scales for negative values. Browser checks reproduced $90 annual savings at $0.16/kWh, a $390 loss at $0.20/kWh, invalid fuel-price handling and fuel-unit changes. A 133.3-year simple payback is a mathematical extrapolation beyond the 15-year horizon.
+
+## State integration
+
+The 2026 updates affect both Paycheck and RSU. Special formulas preserve Arkansas transition rows and Ohio's discontinuity. On $100,000 with no deferral the modeled New York tax is $5,331.75, leaving $73,848.25. Updated the five-state example, including Pennsylvania monthly rounding. See the [state evidence inventory](tax-audit-report.md) and tests/states-*.test.js for coverage.

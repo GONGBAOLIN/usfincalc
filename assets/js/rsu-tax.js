@@ -188,7 +188,12 @@
     });
   }
 
-  function recalc() { render(compute(readInputs())); }
+  function recalc() {
+    var inputs = readInputs();
+    var state = STATES[inputs.state];
+    U.setText('stateLimit', state && state.notice || '');
+    render(compute(inputs));
+  }
 
   function populateStates() {
     var sel = el.rsuState;
